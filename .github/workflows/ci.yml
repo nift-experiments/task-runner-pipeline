@@ -1,0 +1,158 @@
+name: task-runner-pipeline-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CI: '1'
+  NIFT_TASK_CACHE_DIR: ${{ github.workspace }}/.nift-task-cache
+  NIFT_TASK_CACHE_MAX_BYTES: '5000000000'
+  NIFT_TASK_CACHE_NAMESPACE: task-runner-pipeline-ci
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  HUSKY: '0'
+
+jobs:
+  validate:
+    name: ${{ matrix.project }} / ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - opencode
+          - tanstack-router
+          - transformers.js
+          - openai-agents-js
+          - astro
+          - workers-sdk
+          - fastf1
+          - transformers
+        variant: [faithful, agent]
+    steps:
+      - name: Checkout migration repository
+        uses: actions/checkout@v5
+
+      - name: Checkout pinned upstream repository
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ matrix.project == 'opencode' && 'anomalyco/opencode' || matrix.project == 'tanstack-router' && 'TanStack/router' || matrix.project == 'transformers.js' && 'huggingface/transformers.js' || matrix.project == 'openai-agents-js' && 'openai/openai-agents-js' || matrix.project == 'astro' && 'withastro/astro' || matrix.project == 'workers-sdk' && 'cloudflare/workers-sdk' || matrix.project == 'fastf1' && 'theOehrly/Fast-F1' || 'huggingface/transformers' }}
+          ref: ${{ matrix.project == 'opencode' && '088393d2ead9164cef34cca1e173f8a2ab18a168' || matrix.project == 'tanstack-router' && '32e6d1dec41625a368fd2f477da6b97c7a04b0aa' || matrix.project == 'transformers.js' && 'b29f6cbda02d484c65d5bd4c9603f8c5bbc16867' || matrix.project == 'openai-agents-js' && '1935d342f291699126125bc7007dac2869c34cce' || matrix.project == 'astro' && 'e586f14a5fa3c509b2e2ce1719ec40d98a26ee3b' || matrix.project == 'workers-sdk' && 'd60b13aa4ecf7a240ec745423cbc956915d152ed' || matrix.project == 'fastf1' && '07d83bdc2676a75064da77ba6c3f185a9014fcbf' || 'ecff27cf19b4fbbd7a75167eb40c8a35e12bfff6' }}
+          path: src
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Install official Nift v4.25.0 Linux artifact
+        run: |
+          curl -fsSL https://github.com/nift-dev/nift/releases/download/v4.25.0/nift-4.25.0-linux-x86_64.tar.gz -o /tmp/nift.tgz
+          echo "61e41cd422d240cf696b937a17a694f4549585d21d7d6395030283f54149b66e  /tmp/nift.tgz" | sha256sum -c -
+          tar -xzf /tmp/nift.tgz -C /tmp
+          mkdir -p "$RUNNER_TEMP/nift-bin"
+          cp /tmp/nift-4.25.0-linux-x86_64/nift "$RUNNER_TEMP/nift-bin/nift"
+          chmod 0755 "$RUNNER_TEMP/nift-bin/nift"
+          echo "$RUNNER_TEMP/nift-bin" >> "$GITHUB_PATH"
+          sha256sum "$RUNNER_TEMP/nift-bin/nift" | tee nift-binary-sha256.txt
+          "$RUNNER_TEMP/nift-bin/nift" --version
+
+      - name: Setup Node.js 26.15.1
+        if: matrix.project != 'fastf1' && matrix.project != 'transformers'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26.15.1
+
+      - name: Setup Bun 1.4.4
+        if: matrix.project == 'opencode'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Setup pnpm
+        if: matrix.project != 'opencode' && matrix.project != 'fastf1' && matrix.project != 'transformers'
+        run: |
+          case "${{ matrix.project }}" in
+            tanstack-router) version=12.18.0 ;;
+            transformers.js) version=10.28.1 ;;
+            openai-agents-js) version=12.29.0 ;;
+            astro) version=11.29.1 ;;
+            workers-sdk) version=12.26.0 ;;
+            *) echo "unknown project"; exit 1 ;;
+          esac
+          npm install -g "pnpm@$version"
+          pnpm --version
+
+      - name: Install Node dependencies
+        if: matrix.project != 'fastf1' && matrix.project != 'transformers'
+        working-directory: src
+        run: |
+          if [ "${{ matrix.project }}" = "opencode" ]; then
+            bun install --frozen-lockfile
+          else
+            pnpm install --frozen-lockfile
+          fi
+
+      - name: Setup Python 3.14
+        if: matrix.project == 'fastf1' || matrix.project == 'transformers'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install FastF1 dependencies
+        if: matrix.project == 'fastf1'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -e src -r src/requirements/dev.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install Transformers dependencies
+        if: matrix.project == 'transformers'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          .venv/bin/pip install pytest pytest-asyncio pytest-timeout pytest-env pytest-order pytest-subtests parameterized ruff==0.14.10 GitPython packaging pyyaml regex requests filelock pytest-xdist pytest-random-order pytest-rerunfailures isort
+          .venv/bin/pip install -e src --no-deps
+          .venv/bin/pip install huggingface-hub numpy safetensors tokenizers tqdm
+          .venv/bin/pip install "tokenizers>=0.23.1,<0.24.0"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install migration configuration
+        run: |
+          mkdir -p src/.nift
+          cp "projects/${{ matrix.project }}/${{ matrix.variant }}/.nift/config.json" src/.nift/config.json
+
+      - name: Restore Nift task cache
+        uses: actions/cache@v4
+        with:
+          path: .nift-task-cache
+          key: nift-v425-${{ runner.os }}-${{ matrix.project }}-${{ matrix.variant }}-${{ hashFiles('projects/*/*/.nift/config.json', 'src/pnpm-lock.yaml', 'src/bun.lock', 'src/requirements/dev.txt', 'src/pyproject.toml') }}
+          restore-keys: |
+            nift-v425-${{ runner.os }}-${{ matrix.project }}-${{ matrix.variant }}-
+
+      - name: Run bounded validation profile
+        working-directory: src
+        run: |
+          nift tasks --json > ../nift-tasks.json
+          nift run verify --json > ../nift-report.json
+
+      - name: Verify Nift cache integrity
+        if: always()
+        working-directory: src
+        run: nift cache verify --json > ../nift-cache-verify.json || true
+
+      - name: Upload Nift reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nift-${{ matrix.project }}-${{ matrix.variant }}
+          path: |
+            nift-report.json
+            nift-tasks.json
+            nift-cache-verify.json
+            nift-binary-sha256.txt

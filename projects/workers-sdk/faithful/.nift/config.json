@@ -1,0 +1,465 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/workers-sdk-faithful",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "turbo.json",
+          "vitest.shared.ts",
+          "vitest.workspace.ts",
+          "oxlint.config.mts",
+          ".oxfmtrc.jsonc",
+          "tools/test/**"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "build-build-output-utils": {
+        "command": "pnpm run build",
+        "cwd": "packages/build-output-utils",
+        "dependsOn": [
+          "workspace-config",
+          "build-config",
+          "build-workers-utils"
+        ],
+        "inputs": [
+          "packages/build-output-utils/CHANGELOG.md",
+          "packages/build-output-utils/README.md",
+          "packages/build-output-utils/package.json",
+          "packages/build-output-utils/src/**",
+          "packages/build-output-utils/tsconfig.json",
+          "packages/build-output-utils/tsdown.config.ts",
+          "packages/build-output-utils/turbo.json",
+          "packages/build-output-utils/vitest.config.ts"
+        ],
+        "outputs": [
+          "packages/build-output-utils/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/build-output-utils"
+      },
+      "build-cli-shared-helpers": {
+        "command": "pnpm run build",
+        "cwd": "packages/cli",
+        "dependsOn": [
+          "workspace-config",
+          "build-workers-utils"
+        ],
+        "inputs": [
+          "packages/cli/CHANGELOG.md",
+          "packages/cli/README.md",
+          "packages/cli/__tests__/**",
+          "packages/cli/args.ts",
+          "packages/cli/check-macos-version.ts",
+          "packages/cli/colors.ts",
+          "packages/cli/command.ts",
+          "packages/cli/cursor.ts",
+          "packages/cli/error.ts",
+          "packages/cli/git.ts",
+          "packages/cli/gitignore.ts",
+          "packages/cli/index.ts",
+          "packages/cli/interactive.ts",
+          "packages/cli/package.json",
+          "packages/cli/packages.ts",
+          "packages/cli/scripts/**",
+          "packages/cli/select-list.ts",
+          "packages/cli/streams.ts",
+          "packages/cli/test-util.ts",
+          "packages/cli/tsconfig.json",
+          "packages/cli/tsdown.config.ts",
+          "packages/cli/turbo.json",
+          "packages/cli/vite.setup.ts",
+          "packages/cli/vitest.config.mts"
+        ],
+        "outputs": [
+          "packages/cli/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/cli-shared-helpers"
+      },
+      "build-config": {
+        "command": "pnpm run build",
+        "cwd": "packages/config",
+        "dependsOn": [
+          "workspace-config",
+          "build-workers-utils"
+        ],
+        "inputs": [
+          "packages/config/AGENTS.md",
+          "packages/config/CHANGELOG.md",
+          "packages/config/README.md",
+          "packages/config/package.json",
+          "packages/config/scripts/**",
+          "packages/config/src/**",
+          "packages/config/tsconfig.json",
+          "packages/config/tsdown.config.ts",
+          "packages/config/turbo.json",
+          "packages/config/vitest.config.ts"
+        ],
+        "outputs": [
+          "packages/config/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/config"
+      },
+      "build-containers-shared": {
+        "command": "pnpm run build",
+        "cwd": "packages/containers-shared",
+        "dependsOn": [
+          "workspace-config",
+          "build-build-output-utils",
+          "build-cli-shared-helpers",
+          "build-config",
+          "build-workers-utils"
+        ],
+        "inputs": [
+          "packages/containers-shared/CHANGELOG.md",
+          "packages/containers-shared/README.md",
+          "packages/containers-shared/index.ts",
+          "packages/containers-shared/package.json",
+          "packages/containers-shared/scripts/**",
+          "packages/containers-shared/src/**",
+          "packages/containers-shared/tests/**",
+          "packages/containers-shared/tsconfig.json",
+          "packages/containers-shared/tsdown.config.ts",
+          "packages/containers-shared/turbo.json",
+          "packages/containers-shared/vitest.config.mts"
+        ],
+        "outputs": [
+          "packages/containers-shared/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/containers-shared"
+      },
+      "build-kv-asset-handler": {
+        "command": "pnpm run build",
+        "cwd": "packages/kv-asset-handler",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/kv-asset-handler/CHANGELOG.md",
+          "packages/kv-asset-handler/README.md",
+          "packages/kv-asset-handler/package.json",
+          "packages/kv-asset-handler/src/**",
+          "packages/kv-asset-handler/test/**",
+          "packages/kv-asset-handler/tsconfig.json",
+          "packages/kv-asset-handler/tsdown.config.ts",
+          "packages/kv-asset-handler/turbo.json",
+          "packages/kv-asset-handler/vitest.config.mts"
+        ],
+        "outputs": [
+          "packages/kv-asset-handler/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/kv-asset-handler"
+      },
+      "build-local-explorer-ui": {
+        "command": "pnpm run build",
+        "cwd": "packages/local-explorer-ui",
+        "dependsOn": [
+          "workspace-config",
+          "build-workers-utils"
+        ],
+        "inputs": [
+          "packages/local-explorer-ui/.gitignore",
+          "packages/local-explorer-ui/CHANGELOG.md",
+          "packages/local-explorer-ui/README.md",
+          "packages/local-explorer-ui/index.html",
+          "packages/local-explorer-ui/openapi-ts.config.ts",
+          "packages/local-explorer-ui/package.json",
+          "packages/local-explorer-ui/public/**",
+          "packages/local-explorer-ui/src/__e2e__/**",
+          "packages/local-explorer-ui/src/__tests__/**",
+          "packages/local-explorer-ui/src/api/client-config.ts",
+          "packages/local-explorer-ui/src/api/index.ts",
+          "packages/local-explorer-ui/src/assets/**",
+          "packages/local-explorer-ui/src/components/**",
+          "packages/local-explorer-ui/src/constants.ts",
+          "packages/local-explorer-ui/src/drivers/**",
+          "packages/local-explorer-ui/src/hooks/**",
+          "packages/local-explorer-ui/src/main.tsx",
+          "packages/local-explorer-ui/src/routeTree.gen.ts",
+          "packages/local-explorer-ui/src/routes/**",
+          "packages/local-explorer-ui/src/styles/**",
+          "packages/local-explorer-ui/src/types/**",
+          "packages/local-explorer-ui/src/utils/**",
+          "packages/local-explorer-ui/src/vite-env.d.ts",
+          "packages/local-explorer-ui/tsconfig.client.json",
+          "packages/local-explorer-ui/tsconfig.e2e.json",
+          "packages/local-explorer-ui/tsconfig.json",
+          "packages/local-explorer-ui/tsconfig.node.json",
+          "packages/local-explorer-ui/turbo.json",
+          "packages/local-explorer-ui/vite.config.ts",
+          "packages/local-explorer-ui/vitest.config.e2e.ts",
+          "packages/local-explorer-ui/vitest.config.mts"
+        ],
+        "outputs": [
+          "packages/local-explorer-ui/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/local-explorer-ui"
+      },
+      "build-workers-utils": {
+        "command": "pnpm run build",
+        "cwd": "packages/workers-utils",
+        "dependsOn": [
+          "workspace-config",
+          "build-workflows-shared"
+        ],
+        "inputs": [
+          "packages/workers-utils/AGENTS.md",
+          "packages/workers-utils/CHANGELOG.md",
+          "packages/workers-utils/README.md",
+          "packages/workers-utils/package.json",
+          "packages/workers-utils/scripts/**",
+          "packages/workers-utils/src/**",
+          "packages/workers-utils/tests/**",
+          "packages/workers-utils/tsconfig.json",
+          "packages/workers-utils/tsdown.config.ts",
+          "packages/workers-utils/turbo.json",
+          "packages/workers-utils/vitest.config.mts"
+        ],
+        "outputs": [
+          "packages/workers-utils/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/workers-utils"
+      },
+      "build-workflows-shared": {
+        "command": "pnpm run build",
+        "cwd": "packages/workflows-shared",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/workflows-shared/CHANGELOG.md",
+          "packages/workflows-shared/README.md",
+          "packages/workflows-shared/package.json",
+          "packages/workflows-shared/src/**",
+          "packages/workflows-shared/tests/**",
+          "packages/workflows-shared/tsconfig.json",
+          "packages/workflows-shared/turbo.json",
+          "packages/workflows-shared/vitest.config.mts",
+          "packages/workflows-shared/wrangler.jsonc"
+        ],
+        "outputs": [
+          "packages/workflows-shared/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/workflows-shared"
+      },
+      "build-miniflare": {
+        "command": "pnpm run build",
+        "cwd": "packages/miniflare",
+        "dependsOn": [
+          "workspace-config",
+          "build-cli-shared-helpers",
+          "build-config",
+          "build-containers-shared",
+          "build-kv-asset-handler",
+          "build-local-explorer-ui",
+          "build-workers-utils",
+          "build-workflows-shared"
+        ],
+        "inputs": [
+          "packages/miniflare/AGENTS.md",
+          "packages/miniflare/CHANGELOG.md",
+          "packages/miniflare/CONTRIBUTING.md",
+          "packages/miniflare/README.md",
+          "packages/miniflare/import-meta-url.js",
+          "packages/miniflare/miniflare.drawio.svg",
+          "packages/miniflare/openapi-ts.config.ts",
+          "packages/miniflare/package.json",
+          "packages/miniflare/scripts/**",
+          "packages/miniflare/src/**",
+          "packages/miniflare/test/**",
+          "packages/miniflare/tsconfig.bundle.json",
+          "packages/miniflare/tsconfig.json",
+          "packages/miniflare/turbo.json",
+          "packages/miniflare/types/**",
+          "packages/miniflare/vitest.config.mts"
+        ],
+        "outputs": [
+          "packages/miniflare/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build miniflare"
+      },
+      "build-all": {
+        "command": "true",
+        "dependsOn": [
+          "build-build-output-utils",
+          "build-cli-shared-helpers",
+          "build-config",
+          "build-containers-shared",
+          "build-kv-asset-handler",
+          "build-local-explorer-ui",
+          "build-workers-utils",
+          "build-workflows-shared",
+          "build-miniflare"
+        ],
+        "cache": true,
+        "description": "Build selected Workers SDK packages"
+      },
+      "test-workers-utils": {
+        "command": "pnpm -F @cloudflare/workers-utils test:ci",
+        "dependsOn": [
+          "workspace-config",
+          "build-all"
+        ],
+        "inputs": [
+          "packages/workers-shared/**",
+          "packages/workers-utils/AGENTS.md",
+          "packages/workers-utils/CHANGELOG.md",
+          "packages/workers-utils/README.md",
+          "packages/workers-utils/package.json",
+          "packages/workers-utils/scripts/**",
+          "packages/workers-utils/src/**",
+          "packages/workers-utils/tests/**",
+          "packages/workers-utils/tsconfig.json",
+          "packages/workers-utils/tsdown.config.ts",
+          "packages/workers-utils/turbo.json",
+          "packages/workers-utils/vitest.config.mts"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "MINIFLARE_CACHE_DIR",
+          "WRANGLER_LOG"
+        ],
+        "description": "Run @cloudflare/workers-utils Vitest suite in CI mode"
+      },
+      "test-config": {
+        "command": "pnpm -F @cloudflare/config test:ci",
+        "dependsOn": [
+          "workspace-config",
+          "build-all"
+        ],
+        "inputs": [
+          "packages/config/AGENTS.md",
+          "packages/config/CHANGELOG.md",
+          "packages/config/README.md",
+          "packages/config/package.json",
+          "packages/config/scripts/**",
+          "packages/config/src/**",
+          "packages/config/tsconfig.json",
+          "packages/config/tsdown.config.ts",
+          "packages/config/turbo.json",
+          "packages/config/vitest.config.ts",
+          "packages/workers-shared/**",
+          "packages/workers-utils/src/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "MINIFLARE_CACHE_DIR",
+          "WRANGLER_LOG"
+        ],
+        "description": "Run @cloudflare/config Vitest suite in CI mode"
+      },
+      "test-workflows-shared": {
+        "command": "pnpm -F @cloudflare/workflows-shared test:ci",
+        "dependsOn": [
+          "workspace-config",
+          "build-all"
+        ],
+        "inputs": [
+          "packages/workers-shared/**",
+          "packages/workers-utils/src/**",
+          "packages/workflows-shared/CHANGELOG.md",
+          "packages/workflows-shared/README.md",
+          "packages/workflows-shared/package.json",
+          "packages/workflows-shared/src/**",
+          "packages/workflows-shared/tests/**",
+          "packages/workflows-shared/tsconfig.json",
+          "packages/workflows-shared/turbo.json",
+          "packages/workflows-shared/vitest.config.mts",
+          "packages/workflows-shared/wrangler.jsonc"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "MINIFLARE_CACHE_DIR",
+          "WRANGLER_LOG"
+        ],
+        "description": "Run @cloudflare/workflows-shared Vitest suite in CI mode"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build-all",
+          "test-workers-utils",
+          "test-config"
+        ],
+        "cache": false,
+        "description": "Bounded Workers SDK validation profile (credential-free)"
+      },
+      "verify-extended": {
+        "command": "true",
+        "dependsOn": [
+          "verify",
+          "test-workflows-shared"
+        ],
+        "cache": false,
+        "description": "Extended profile including workflows-shared tests"
+      }
+    }
+  }
+}

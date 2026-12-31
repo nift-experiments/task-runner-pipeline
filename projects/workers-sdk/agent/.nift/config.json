@@ -1,0 +1,699 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/workers-sdk-agent",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "turbo.json",
+          "vitest.shared.ts",
+          "vitest.workspace.ts",
+          "oxlint.config.mts",
+          ".oxfmtrc.jsonc",
+          "tools/test/**"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "workers-shared-fp": {
+        "command": "true",
+        "inputs": [
+          "packages/workers-shared/CHANGELOG.md",
+          "packages/workers-shared/README.md",
+          "packages/workers-shared/asset-worker/**",
+          "packages/workers-shared/index.ts",
+          "packages/workers-shared/package.json",
+          "packages/workers-shared/router-worker/**",
+          "packages/workers-shared/scripts/**",
+          "packages/workers-shared/tsconfig.json",
+          "packages/workers-shared/turbo.json",
+          "packages/workers-shared/utils/**"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Embedded workers-shared source fingerprint"
+      },
+      "src-fp-build-output-utils": {
+        "command": "true",
+        "inputs": [
+          "packages/build-output-utils/package.json",
+          "packages/build-output-utils/src/**",
+          "packages/build-output-utils/tsconfig.json",
+          "packages/build-output-utils/tsdown.config.ts",
+          "packages/build-output-utils/turbo.json",
+          "packages/build-output-utils/vitest.config.ts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-config",
+          "src-fp-workers-utils"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/build-output-utils"
+      },
+      "src-fp-cli-shared-helpers": {
+        "command": "true",
+        "inputs": [
+          "packages/cli/__tests__/**",
+          "packages/cli/args.ts",
+          "packages/cli/check-macos-version.ts",
+          "packages/cli/colors.ts",
+          "packages/cli/command.ts",
+          "packages/cli/cursor.ts",
+          "packages/cli/error.ts",
+          "packages/cli/git.ts",
+          "packages/cli/gitignore.ts",
+          "packages/cli/index.ts",
+          "packages/cli/interactive.ts",
+          "packages/cli/package.json",
+          "packages/cli/packages.ts",
+          "packages/cli/scripts/**",
+          "packages/cli/select-list.ts",
+          "packages/cli/streams.ts",
+          "packages/cli/test-util.ts",
+          "packages/cli/tsconfig.json",
+          "packages/cli/tsdown.config.ts",
+          "packages/cli/turbo.json",
+          "packages/cli/vite.setup.ts",
+          "packages/cli/vitest.config.mts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-workers-utils"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/cli-shared-helpers"
+      },
+      "src-fp-config": {
+        "command": "true",
+        "inputs": [
+          "packages/config/package.json",
+          "packages/config/scripts/**",
+          "packages/config/src/**",
+          "packages/config/tsconfig.json",
+          "packages/config/tsdown.config.ts",
+          "packages/config/turbo.json",
+          "packages/config/vitest.config.ts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-workers-utils"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/config"
+      },
+      "src-fp-containers-shared": {
+        "command": "true",
+        "inputs": [
+          "packages/containers-shared/index.ts",
+          "packages/containers-shared/package.json",
+          "packages/containers-shared/scripts/**",
+          "packages/containers-shared/src/**",
+          "packages/containers-shared/tsconfig.json",
+          "packages/containers-shared/tsdown.config.ts",
+          "packages/containers-shared/turbo.json",
+          "packages/containers-shared/vitest.config.mts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-build-output-utils",
+          "src-fp-cli-shared-helpers",
+          "src-fp-config",
+          "src-fp-workers-utils"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/containers-shared"
+      },
+      "test-fp-containers-shared": {
+        "command": "true",
+        "inputs": [
+          "packages/containers-shared/tests/**/*.spec.ts",
+          "packages/containers-shared/tests/**/*.spec.tsx",
+          "packages/containers-shared/tests/**/*.test.js",
+          "packages/containers-shared/tests/**/*.test.jsx",
+          "packages/containers-shared/tests/**/*.test.ts",
+          "packages/containers-shared/tests/**/*.test.tsx",
+          "packages/containers-shared/tests/build-and-push.test.ts",
+          "packages/containers-shared/tests/build-output.test.ts",
+          "packages/containers-shared/tests/build.test.ts",
+          "packages/containers-shared/tests/cf-config-images.test.ts",
+          "packages/containers-shared/tests/container-plan-for-cf-config.test.ts",
+          "packages/containers-shared/tests/dev-options.test.ts",
+          "packages/containers-shared/tests/docker-context.test.ts",
+          "packages/containers-shared/tests/durable-object-namespace-resolver.test.ts",
+          "packages/containers-shared/tests/images.test.ts",
+          "packages/containers-shared/tests/knobs.test.ts",
+          "packages/containers-shared/tests/login.test.ts",
+          "packages/containers-shared/tests/registry-images.test.ts",
+          "packages/containers-shared/tests/request.test.ts",
+          "packages/containers-shared/tests/run-docker-cmd.test.ts",
+          "packages/containers-shared/tests/ssh.test.ts",
+          "packages/containers-shared/tests/tsconfig.json",
+          "packages/containers-shared/tests/utils.test.ts"
+        ],
+        "dependsOn": [
+          "src-fp-containers-shared",
+          "workers-shared-fp"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @cloudflare/containers-shared"
+      },
+      "src-fp-kv-asset-handler": {
+        "command": "true",
+        "inputs": [
+          "packages/kv-asset-handler/package.json",
+          "packages/kv-asset-handler/src/**",
+          "packages/kv-asset-handler/tsconfig.json",
+          "packages/kv-asset-handler/tsdown.config.ts",
+          "packages/kv-asset-handler/turbo.json",
+          "packages/kv-asset-handler/vitest.config.mts"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/kv-asset-handler"
+      },
+      "test-fp-kv-asset-handler": {
+        "command": "true",
+        "inputs": [
+          "packages/kv-asset-handler/test/**/*.spec.ts",
+          "packages/kv-asset-handler/test/**/*.spec.tsx",
+          "packages/kv-asset-handler/test/**/*.test.js",
+          "packages/kv-asset-handler/test/**/*.test.jsx",
+          "packages/kv-asset-handler/test/**/*.test.ts",
+          "packages/kv-asset-handler/test/**/*.test.tsx",
+          "packages/kv-asset-handler/test/getAssetFromKV-optional.test.ts",
+          "packages/kv-asset-handler/test/getAssetFromKV.test.ts",
+          "packages/kv-asset-handler/test/mapRequestToAsset.test.ts",
+          "packages/kv-asset-handler/test/mocks.ts",
+          "packages/kv-asset-handler/test/serveSinglePageApp.test.ts"
+        ],
+        "dependsOn": [
+          "src-fp-kv-asset-handler",
+          "workers-shared-fp"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @cloudflare/kv-asset-handler"
+      },
+      "src-fp-local-explorer-ui": {
+        "command": "true",
+        "inputs": [
+          "packages/local-explorer-ui/.gitignore",
+          "packages/local-explorer-ui/index.html",
+          "packages/local-explorer-ui/openapi-ts.config.ts",
+          "packages/local-explorer-ui/package.json",
+          "packages/local-explorer-ui/public/**",
+          "packages/local-explorer-ui/src/__e2e__/**",
+          "packages/local-explorer-ui/src/__tests__/**",
+          "packages/local-explorer-ui/src/api/client-config.ts",
+          "packages/local-explorer-ui/src/api/index.ts",
+          "packages/local-explorer-ui/src/assets/**",
+          "packages/local-explorer-ui/src/components/**",
+          "packages/local-explorer-ui/src/constants.ts",
+          "packages/local-explorer-ui/src/drivers/**",
+          "packages/local-explorer-ui/src/hooks/**",
+          "packages/local-explorer-ui/src/main.tsx",
+          "packages/local-explorer-ui/src/routeTree.gen.ts",
+          "packages/local-explorer-ui/src/routes/**",
+          "packages/local-explorer-ui/src/styles/**",
+          "packages/local-explorer-ui/src/types/**",
+          "packages/local-explorer-ui/src/utils/**",
+          "packages/local-explorer-ui/src/vite-env.d.ts",
+          "packages/local-explorer-ui/tsconfig.client.json",
+          "packages/local-explorer-ui/tsconfig.e2e.json",
+          "packages/local-explorer-ui/tsconfig.json",
+          "packages/local-explorer-ui/tsconfig.node.json",
+          "packages/local-explorer-ui/turbo.json",
+          "packages/local-explorer-ui/vite.config.ts",
+          "packages/local-explorer-ui/vitest.config.e2e.ts",
+          "packages/local-explorer-ui/vitest.config.mts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-workers-utils"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/local-explorer-ui"
+      },
+      "src-fp-workers-utils": {
+        "command": "true",
+        "inputs": [
+          "packages/workers-utils/package.json",
+          "packages/workers-utils/scripts/**",
+          "packages/workers-utils/src/**",
+          "packages/workers-utils/tsconfig.json",
+          "packages/workers-utils/tsdown.config.ts",
+          "packages/workers-utils/turbo.json",
+          "packages/workers-utils/vitest.config.mts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-workflows-shared"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/workers-utils"
+      },
+      "test-fp-workers-utils": {
+        "command": "true",
+        "inputs": [
+          "packages/workers-utils/tests/**/*.spec.ts",
+          "packages/workers-utils/tests/**/*.spec.tsx",
+          "packages/workers-utils/tests/**/*.test.js",
+          "packages/workers-utils/tests/**/*.test.jsx",
+          "packages/workers-utils/tests/**/*.test.ts",
+          "packages/workers-utils/tests/**/*.test.tsx",
+          "packages/workers-utils/tests/asset-hash.test.ts",
+          "packages/workers-utils/tests/binding-utils.test.ts",
+          "packages/workers-utils/tests/built-entry-points.test.ts",
+          "packages/workers-utils/tests/cfetch-utils.test.ts",
+          "packages/workers-utils/tests/cloudflared.test.ts",
+          "packages/workers-utils/tests/compatibility-date.test.ts",
+          "packages/workers-utils/tests/compliance-region.test.ts",
+          "packages/workers-utils/tests/config-cache.test.ts",
+          "packages/workers-utils/tests/config-entrypoint.test.ts",
+          "packages/workers-utils/tests/config/**",
+          "packages/workers-utils/tests/construct-wrangler-config.test.ts",
+          "packages/workers-utils/tests/custom-api-headers.test.ts",
+          "packages/workers-utils/tests/d1-migrations.test.ts",
+          "packages/workers-utils/tests/d1-splitter.test.ts",
+          "packages/workers-utils/tests/d1-trimmer.test.ts",
+          "packages/workers-utils/tests/glob-matcher.test.ts",
+          "packages/workers-utils/tests/http-transport.test.ts",
+          "packages/workers-utils/tests/local-env.test.ts",
+          "packages/workers-utils/tests/map-worker-metadata-bindings.test.ts",
+          "packages/workers-utils/tests/node-compat.test.ts",
+          "packages/workers-utils/tests/open-in-browser.test.ts",
+          "packages/workers-utils/tests/package-manager.test.ts",
+          "packages/workers-utils/tests/package-resolution.test.ts",
+          "packages/workers-utils/tests/parse.test.ts",
+          "packages/workers-utils/tests/print-bindings.test.ts",
+          "packages/workers-utils/tests/prometheus-metrics.test.ts",
+          "packages/workers-utils/tests/retry.test.ts",
+          "packages/workers-utils/tests/route-utils.test.ts",
+          "packages/workers-utils/tests/sanitize-headers.test.ts",
+          "packages/workers-utils/tests/tail-events.test.ts",
+          "packages/workers-utils/tests/tsconfig.json",
+          "packages/workers-utils/tests/tunnel.test.ts",
+          "packages/workers-utils/tests/update-check.test.ts",
+          "packages/workers-utils/tests/url-path.test.ts",
+          "packages/workers-utils/tests/vitest.global.ts",
+          "packages/workers-utils/tests/worker-name.test.ts",
+          "packages/workers-utils/tests/wrangler-tmp-dir.test.ts",
+          "packages/workers-utils/tests/xdg-app-paths.test.ts",
+          "packages/workers-utils/tests/zod-format.test.ts"
+        ],
+        "dependsOn": [
+          "src-fp-workers-utils",
+          "workers-shared-fp"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @cloudflare/workers-utils"
+      },
+      "src-fp-workflows-shared": {
+        "command": "true",
+        "inputs": [
+          "packages/workflows-shared/package.json",
+          "packages/workflows-shared/src/**",
+          "packages/workflows-shared/tsconfig.json",
+          "packages/workflows-shared/turbo.json",
+          "packages/workflows-shared/vitest.config.mts",
+          "packages/workflows-shared/wrangler.jsonc"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @cloudflare/workflows-shared"
+      },
+      "test-fp-workflows-shared": {
+        "command": "true",
+        "inputs": [
+          "packages/workflows-shared/tests/**/*.spec.ts",
+          "packages/workflows-shared/tests/**/*.spec.tsx",
+          "packages/workflows-shared/tests/**/*.test.js",
+          "packages/workflows-shared/tests/**/*.test.jsx",
+          "packages/workflows-shared/tests/**/*.test.ts",
+          "packages/workflows-shared/tests/**/*.test.tsx",
+          "packages/workflows-shared/tests/binding.test.ts",
+          "packages/workflows-shared/tests/context.test.ts",
+          "packages/workflows-shared/tests/engine.test.ts",
+          "packages/workflows-shared/tests/env.d.ts",
+          "packages/workflows-shared/tests/lib/**",
+          "packages/workflows-shared/tests/rpc-lifecycle.test.ts",
+          "packages/workflows-shared/tests/test-entry.ts",
+          "packages/workflows-shared/tests/tsconfig.json",
+          "packages/workflows-shared/tests/utils.ts",
+          "packages/workflows-shared/tests/validators.test.ts"
+        ],
+        "dependsOn": [
+          "src-fp-workflows-shared",
+          "workers-shared-fp"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @cloudflare/workflows-shared"
+      },
+      "src-fp-miniflare": {
+        "command": "true",
+        "inputs": [
+          "packages/miniflare/import-meta-url.js",
+          "packages/miniflare/miniflare.drawio.svg",
+          "packages/miniflare/openapi-ts.config.ts",
+          "packages/miniflare/package.json",
+          "packages/miniflare/scripts/**",
+          "packages/miniflare/src/**",
+          "packages/miniflare/tsconfig.bundle.json",
+          "packages/miniflare/tsconfig.json",
+          "packages/miniflare/turbo.json",
+          "packages/miniflare/types/**",
+          "packages/miniflare/vitest.config.mts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-cli-shared-helpers",
+          "src-fp-config",
+          "src-fp-containers-shared",
+          "src-fp-kv-asset-handler",
+          "src-fp-local-explorer-ui",
+          "src-fp-workers-utils",
+          "src-fp-workflows-shared"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for miniflare"
+      },
+      "test-fp-miniflare": {
+        "command": "true",
+        "inputs": [
+          "packages/miniflare/test/**/*.spec.ts",
+          "packages/miniflare/test/**/*.spec.tsx",
+          "packages/miniflare/test/**/*.test.js",
+          "packages/miniflare/test/**/*.test.jsx",
+          "packages/miniflare/test/**/*.test.ts",
+          "packages/miniflare/test/**/*.test.tsx",
+          "packages/miniflare/test/cf.spec.ts",
+          "packages/miniflare/test/config/**",
+          "packages/miniflare/test/connect.spec.ts",
+          "packages/miniflare/test/content-encoding.spec.ts",
+          "packages/miniflare/test/dev-registry-auth.spec.ts",
+          "packages/miniflare/test/dev-registry-options.spec.ts",
+          "packages/miniflare/test/dev-registry.spec.ts",
+          "packages/miniflare/test/exit-hook.spec.ts",
+          "packages/miniflare/test/fixtures/**",
+          "packages/miniflare/test/http/**",
+          "packages/miniflare/test/index.spec.ts",
+          "packages/miniflare/test/logs.spec.ts",
+          "packages/miniflare/test/loopback-auth.spec.ts",
+          "packages/miniflare/test/loopback-upgrade-reset.spec.ts",
+          "packages/miniflare/test/merge.spec.ts",
+          "packages/miniflare/test/plugins/**",
+          "packages/miniflare/test/public-url.spec.ts",
+          "packages/miniflare/test/runtime/**",
+          "packages/miniflare/test/setup.mjs",
+          "packages/miniflare/test/shared/**",
+          "packages/miniflare/test/sourcemap.spec.ts",
+          "packages/miniflare/test/storage-owner.spec.ts",
+          "packages/miniflare/test/teardown-lifecycle.spec.ts",
+          "packages/miniflare/test/test-shared/**",
+          "packages/miniflare/test/workers/**"
+        ],
+        "dependsOn": [
+          "src-fp-miniflare",
+          "workers-shared-fp"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for miniflare"
+      },
+      "build-build-output-utils": {
+        "command": "pnpm run build",
+        "cwd": "packages/build-output-utils",
+        "dependsOn": [
+          "src-fp-build-output-utils",
+          "build-config",
+          "build-workers-utils"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/build-output-utils/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/build-output-utils (source fingerprint-driven)"
+      },
+      "build-cli-shared-helpers": {
+        "command": "pnpm run build",
+        "cwd": "packages/cli",
+        "dependsOn": [
+          "src-fp-cli-shared-helpers",
+          "build-workers-utils"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/cli/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/cli-shared-helpers (source fingerprint-driven)"
+      },
+      "build-config": {
+        "command": "pnpm run build",
+        "cwd": "packages/config",
+        "dependsOn": [
+          "src-fp-config",
+          "build-workers-utils"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/config/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/config (source fingerprint-driven)"
+      },
+      "build-containers-shared": {
+        "command": "pnpm run build",
+        "cwd": "packages/containers-shared",
+        "dependsOn": [
+          "src-fp-containers-shared",
+          "build-build-output-utils",
+          "build-cli-shared-helpers",
+          "build-config",
+          "build-workers-utils"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/containers-shared/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/containers-shared (source fingerprint-driven)"
+      },
+      "build-kv-asset-handler": {
+        "command": "pnpm run build",
+        "cwd": "packages/kv-asset-handler",
+        "dependsOn": [
+          "src-fp-kv-asset-handler"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/kv-asset-handler/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/kv-asset-handler (source fingerprint-driven)"
+      },
+      "build-local-explorer-ui": {
+        "command": "pnpm run build",
+        "cwd": "packages/local-explorer-ui",
+        "dependsOn": [
+          "src-fp-local-explorer-ui",
+          "build-workers-utils"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/local-explorer-ui/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/local-explorer-ui (source fingerprint-driven)"
+      },
+      "build-workers-utils": {
+        "command": "pnpm run build",
+        "cwd": "packages/workers-utils",
+        "dependsOn": [
+          "src-fp-workers-utils",
+          "build-workflows-shared"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/workers-utils/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/workers-utils (source fingerprint-driven)"
+      },
+      "build-workflows-shared": {
+        "command": "pnpm run build",
+        "cwd": "packages/workflows-shared",
+        "dependsOn": [
+          "src-fp-workflows-shared"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/workflows-shared/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build @cloudflare/workflows-shared (source fingerprint-driven)"
+      },
+      "build-miniflare": {
+        "command": "pnpm run build",
+        "cwd": "packages/miniflare",
+        "dependsOn": [
+          "src-fp-miniflare",
+          "build-cli-shared-helpers",
+          "build-config",
+          "build-containers-shared",
+          "build-kv-asset-handler",
+          "build-local-explorer-ui",
+          "build-workers-utils",
+          "build-workflows-shared"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/miniflare/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS"
+        ],
+        "description": "Build miniflare (source fingerprint-driven)"
+      },
+      "build-all": {
+        "command": "true",
+        "dependsOn": [
+          "build-build-output-utils",
+          "build-cli-shared-helpers",
+          "build-config",
+          "build-containers-shared",
+          "build-kv-asset-handler",
+          "build-local-explorer-ui",
+          "build-workers-utils",
+          "build-workflows-shared",
+          "build-miniflare"
+        ],
+        "cache": true,
+        "description": "Build selected Workers SDK packages"
+      },
+      "test-workers-utils": {
+        "command": "pnpm -F @cloudflare/workers-utils test:ci",
+        "dependsOn": [
+          "test-fp-workers-utils",
+          "build-workers-utils"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "MINIFLARE_CACHE_DIR",
+          "WRANGLER_LOG"
+        ],
+        "description": "Run @cloudflare/workers-utils Vitest suite in CI mode (fingerprint-driven)"
+      },
+      "test-config": {
+        "command": "pnpm -F @cloudflare/config test:ci",
+        "dependsOn": [
+          "src-fp-config",
+          "build-config"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "MINIFLARE_CACHE_DIR",
+          "WRANGLER_LOG"
+        ],
+        "description": "Run @cloudflare/config Vitest suite in CI mode (fingerprint-driven)"
+      },
+      "test-workflows-shared": {
+        "command": "pnpm -F @cloudflare/workflows-shared test:ci",
+        "dependsOn": [
+          "test-fp-workflows-shared",
+          "build-workflows-shared"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "MINIFLARE_CACHE_DIR",
+          "WRANGLER_LOG"
+        ],
+        "description": "Run @cloudflare/workflows-shared Vitest suite in CI mode (fingerprint-driven)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build-all",
+          "test-workers-utils",
+          "test-config"
+        ],
+        "cache": false,
+        "description": "Bounded Workers SDK validation profile (credential-free)"
+      },
+      "verify-extended": {
+        "command": "true",
+        "dependsOn": [
+          "verify",
+          "test-workflows-shared"
+        ],
+        "cache": false,
+        "description": "Extended profile including workflows-shared tests"
+      }
+    }
+  }
+}

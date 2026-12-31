@@ -1,0 +1,360 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/openai-agents-js-faithful",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "tsconfig.json",
+          "vitest.config.mts",
+          "eslint.config.mjs",
+          "helpers/**",
+          "scripts/**",
+          "patches/**",
+          "verdaccio-config.yml"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "build": {
+        "command": "pnpm run build:ci",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/agents-core/CHANGELOG.md",
+          "packages/agents-core/README.md",
+          "packages/agents-core/package.json",
+          "packages/agents-core/src/**",
+          "packages/agents-core/test/**",
+          "packages/agents-core/tsconfig.dist-check.json",
+          "packages/agents-core/tsconfig.json",
+          "packages/agents-core/tsconfig.test.json",
+          "packages/agents-extensions/CHANGELOG.md",
+          "packages/agents-extensions/README.md",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json",
+          "packages/agents-openai/CHANGELOG.md",
+          "packages/agents-openai/README.md",
+          "packages/agents-openai/package.json",
+          "packages/agents-openai/src/**",
+          "packages/agents-openai/test/**",
+          "packages/agents-openai/tsconfig.dist-check.json",
+          "packages/agents-openai/tsconfig.json",
+          "packages/agents-openai/tsconfig.test.json",
+          "packages/agents-realtime/CHANGELOG.md",
+          "packages/agents-realtime/README.md",
+          "packages/agents-realtime/package.json",
+          "packages/agents-realtime/src/**",
+          "packages/agents-realtime/test/**",
+          "packages/agents-realtime/tsconfig.dist-check.json",
+          "packages/agents-realtime/tsconfig.json",
+          "packages/agents-realtime/tsconfig.test.json",
+          "packages/agents-realtime/vite.config.js",
+          "packages/agents/CHANGELOG.md",
+          "packages/agents/README.md",
+          "packages/agents/package.json",
+          "packages/agents/src/**",
+          "packages/agents/test/**",
+          "packages/agents/tsconfig.dist-check.json",
+          "packages/agents/tsconfig.json",
+          "packages/agents/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/agents/dist/**",
+          "packages/agents-core/dist/**",
+          "packages/agents-extensions/dist/**",
+          "packages/agents-openai/dist/**",
+          "packages/agents-realtime/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Upstream CI build and bundle for @openai packages"
+      },
+      "test": {
+        "command": "pnpm vitest run --project @openai/agents-core --project @openai/agents-openai --project @openai/agents --project @openai/agents-realtime --project @openai/agents-extensions --maxWorkers=3",
+        "dependsOn": [
+          "build"
+        ],
+        "inputs": [
+          "docs/package.json",
+          "integration-tests/_helpers/**",
+          "packages/agents-core/package.json",
+          "packages/agents-core/src/**",
+          "packages/agents-core/test/**",
+          "packages/agents-core/tsconfig.dist-check.json",
+          "packages/agents-core/tsconfig.json",
+          "packages/agents-core/tsconfig.test.json",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json",
+          "packages/agents-openai/package.json",
+          "packages/agents-openai/src/**",
+          "packages/agents-openai/test/**",
+          "packages/agents-openai/tsconfig.dist-check.json",
+          "packages/agents-openai/tsconfig.json",
+          "packages/agents-openai/tsconfig.test.json",
+          "packages/agents-realtime/package.json",
+          "packages/agents-realtime/src/**",
+          "packages/agents-realtime/test/**",
+          "packages/agents-realtime/tsconfig.dist-check.json",
+          "packages/agents-realtime/tsconfig.json",
+          "packages/agents-realtime/tsconfig.test.json",
+          "packages/agents-realtime/vite.config.js",
+          "packages/agents/package.json",
+          "packages/agents/src/**",
+          "packages/agents/test/**",
+          "packages/agents/tsconfig.dist-check.json",
+          "packages/agents/tsconfig.json",
+          "packages/agents/tsconfig.test.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Bounded Vitest suite for five @openai workspace packages"
+      },
+      "lint": {
+        "command": "pnpm run lint",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/agents-core/package.json",
+          "packages/agents-core/src/**",
+          "packages/agents-core/test/**",
+          "packages/agents-core/tsconfig.dist-check.json",
+          "packages/agents-core/tsconfig.json",
+          "packages/agents-core/tsconfig.test.json",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json",
+          "packages/agents-openai/package.json",
+          "packages/agents-openai/src/**",
+          "packages/agents-openai/test/**",
+          "packages/agents-openai/tsconfig.dist-check.json",
+          "packages/agents-openai/tsconfig.json",
+          "packages/agents-openai/tsconfig.test.json",
+          "packages/agents-realtime/package.json",
+          "packages/agents-realtime/src/**",
+          "packages/agents-realtime/test/**",
+          "packages/agents-realtime/tsconfig.dist-check.json",
+          "packages/agents-realtime/tsconfig.json",
+          "packages/agents-realtime/tsconfig.test.json",
+          "packages/agents-realtime/vite.config.js",
+          "packages/agents/package.json",
+          "packages/agents/src/**",
+          "packages/agents/test/**",
+          "packages/agents/tsconfig.dist-check.json",
+          "packages/agents/tsconfig.json",
+          "packages/agents/tsconfig.test.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run ESLint"
+      },
+      "api-contract-source": {
+        "command": "pnpm run api-contract:source",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/agents-core/package.json",
+          "packages/agents-core/src/**",
+          "packages/agents-core/test/**",
+          "packages/agents-core/tsconfig.dist-check.json",
+          "packages/agents-core/tsconfig.json",
+          "packages/agents-core/tsconfig.test.json",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json",
+          "packages/agents-openai/package.json",
+          "packages/agents-openai/src/**",
+          "packages/agents-openai/test/**",
+          "packages/agents-openai/tsconfig.dist-check.json",
+          "packages/agents-openai/tsconfig.json",
+          "packages/agents-openai/tsconfig.test.json",
+          "packages/agents-realtime/package.json",
+          "packages/agents-realtime/src/**",
+          "packages/agents-realtime/test/**",
+          "packages/agents-realtime/tsconfig.dist-check.json",
+          "packages/agents-realtime/tsconfig.json",
+          "packages/agents-realtime/tsconfig.test.json",
+          "packages/agents-realtime/vite.config.js",
+          "packages/agents/package.json",
+          "packages/agents/src/**",
+          "packages/agents/test/**",
+          "packages/agents/tsconfig.dist-check.json",
+          "packages/agents/tsconfig.json",
+          "packages/agents/tsconfig.test.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Validate released API contract against source"
+      },
+      "api-contract-dist": {
+        "command": "pnpm run api-contract:dist",
+        "dependsOn": [
+          "build",
+          "api-contract-source",
+          "workspace-config"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Validate released API contract against build output"
+      },
+      "dist-check": {
+        "command": "pnpm -r -F \"@openai/*\" dist:check",
+        "dependsOn": [
+          "build"
+        ],
+        "inputs": [
+          "packages/agents-core/package.json",
+          "packages/agents-core/src/**",
+          "packages/agents-core/test/**",
+          "packages/agents-core/tsconfig.dist-check.json",
+          "packages/agents-core/tsconfig.json",
+          "packages/agents-core/tsconfig.test.json",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json",
+          "packages/agents-openai/package.json",
+          "packages/agents-openai/src/**",
+          "packages/agents-openai/test/**",
+          "packages/agents-openai/tsconfig.dist-check.json",
+          "packages/agents-openai/tsconfig.json",
+          "packages/agents-openai/tsconfig.test.json",
+          "packages/agents-realtime/package.json",
+          "packages/agents-realtime/src/**",
+          "packages/agents-realtime/test/**",
+          "packages/agents-realtime/tsconfig.dist-check.json",
+          "packages/agents-realtime/tsconfig.json",
+          "packages/agents-realtime/tsconfig.test.json",
+          "packages/agents-realtime/vite.config.js",
+          "packages/agents/package.json",
+          "packages/agents/src/**",
+          "packages/agents/test/**",
+          "packages/agents/tsconfig.dist-check.json",
+          "packages/agents/tsconfig.json",
+          "packages/agents/tsconfig.test.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Type-check generated declarations for all @openai packages"
+      },
+      "test-dev": {
+        "command": "pnpm vitest run --project @openai/agents-extensions packages/agents-extensions/test/index.test.ts --maxWorkers=1",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/agents-extensions/CHANGELOG.md",
+          "packages/agents-extensions/README.md",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Focused dev-loop Vitest file (agents-extensions index, no full build barrier)"
+      },
+      "test-dev-probe": {
+        "command": "pnpm vitest run --project @openai/agents-extensions packages/agents-extensions/test/index.test.ts packages/agents-extensions/test/zzRound2Probe.test.ts --maxWorkers=1",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/agents-extensions/CHANGELOG.md",
+          "packages/agents-extensions/README.md",
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/test/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Focused dev-loop Vitest files (agents-extensions index + Round2 probe, no full build barrier)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build",
+          "test",
+          "lint",
+          "api-contract-source",
+          "api-contract-dist",
+          "dist-check"
+        ],
+        "cache": false,
+        "description": "Bounded OpenAI Agents SDK TypeScript validation profile"
+      }
+    }
+  }
+}

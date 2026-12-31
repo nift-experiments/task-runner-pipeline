@@ -1,0 +1,1354 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/astro-agent",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          ".gitignore",
+          "package.json",
+          "pnpm-lock.yaml",
+          "pnpm-workspace.yaml",
+          "scripts/package.json",
+          "scripts/tsconfig.json",
+          "tsconfig.json",
+          "turbo.json"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root config/scripts/toolchain fingerprint"
+      },
+      "prebuild-runtime": {
+        "command": "pnpm run prebuild",
+        "cwd": "packages/runtime",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/runtime/package.json",
+          "packages/runtime/src/compiler/index.ts",
+          "packages/runtime/src/env.d.ts",
+          "packages/runtime/src/index.ts",
+          "packages/runtime/src/internal/client/idle.ts",
+          "packages/runtime/src/internal/client/load.ts",
+          "packages/runtime/src/internal/client/media.ts",
+          "packages/runtime/src/internal/client/only.ts",
+          "packages/runtime/src/internal/client/visible.ts",
+          "packages/runtime/src/internal/core/client-directive/default.ts",
+          "packages/runtime/src/internal/core/csp/sources.ts",
+          "packages/runtime/src/internal/core/encryption.ts",
+          "packages/runtime/src/internal/core/errors/errors-data.ts",
+          "packages/runtime/src/internal/core/errors/errors.ts",
+          "packages/runtime/src/internal/core/errors/index.ts",
+          "packages/runtime/src/internal/core/errors/printer.ts",
+          "packages/runtime/src/internal/core/errors/userError.ts",
+          "packages/runtime/src/internal/core/errors/utils.ts",
+          "packages/runtime/src/internal/core/head-propagation/boundary.ts",
+          "packages/runtime/src/internal/core/head-propagation/buffer.ts",
+          "packages/runtime/src/internal/core/head-propagation/graph.ts",
+          "packages/runtime/src/internal/core/head-propagation/policy.ts",
+          "packages/runtime/src/internal/core/head-propagation/resolver.ts",
+          "packages/runtime/src/internal/core/portable-key.ts",
+          "packages/runtime/src/internal/core/render-scope/collect.ts",
+          "packages/runtime/src/internal/core/render-scope/node-scope.ts",
+          "packages/runtime/src/internal/core/render-scope/record.ts",
+          "packages/runtime/src/internal/core/render-scope/scope.ts",
+          "packages/runtime/src/internal/core/render/slots.ts",
+          "packages/runtime/src/internal/core/routing/internal/route-errors.ts",
+          "packages/runtime/src/internal/render-setup.ts",
+          "packages/runtime/src/internal/server/astro-component.ts",
+          "packages/runtime/src/internal/server/astro-global.ts",
+          "packages/runtime/src/internal/server/astro-island-styles.ts",
+          "packages/runtime/src/internal/server/astro-island.ts",
+          "packages/runtime/src/internal/server/escape.ts",
+          "packages/runtime/src/internal/server/hydration.ts",
+          "packages/runtime/src/internal/server/jsx.ts",
+          "packages/runtime/src/internal/server/render/any.ts",
+          "packages/runtime/src/internal/server/render/astro/factory.ts",
+          "packages/runtime/src/internal/server/render/astro/head-and-content.ts",
+          "packages/runtime/src/internal/server/render/astro/index.ts",
+          "packages/runtime/src/internal/server/render/astro/instance.ts",
+          "packages/runtime/src/internal/server/render/astro/render-template.ts",
+          "packages/runtime/src/internal/server/render/astro/render.ts",
+          "packages/runtime/src/internal/server/render/common.ts",
+          "packages/runtime/src/internal/server/render/component.ts",
+          "packages/runtime/src/internal/server/render/csp.ts",
+          "packages/runtime/src/internal/server/render/dom.ts",
+          "packages/runtime/src/internal/server/render/head-propagation/runtime.ts",
+          "packages/runtime/src/internal/server/render/head.ts",
+          "packages/runtime/src/internal/server/render/index.ts",
+          "packages/runtime/src/internal/server/render/instruction.ts",
+          "packages/runtime/src/internal/server/render/page.ts",
+          "packages/runtime/src/internal/server/render/script.ts",
+          "packages/runtime/src/internal/server/render/server-islands-shared.ts",
+          "packages/runtime/src/internal/server/render/server-islands.ts",
+          "packages/runtime/src/internal/server/render/slot.ts",
+          "packages/runtime/src/internal/server/render/streaming.ts",
+          "packages/runtime/src/internal/server/render/tags.ts",
+          "packages/runtime/src/internal/server/render/template-depth.ts",
+          "packages/runtime/src/internal/server/render/util.ts",
+          "packages/runtime/src/internal/server/scripts.ts",
+          "packages/runtime/src/internal/server/serialize.ts",
+          "packages/runtime/src/internal/server/shorthash.ts",
+          "packages/runtime/src/internal/server/transition.ts",
+          "packages/runtime/src/internal/server/util.ts",
+          "packages/runtime/src/internal/transitions/events.ts",
+          "packages/runtime/src/internal/transitions/index.ts",
+          "packages/runtime/src/internal/transitions/swap-functions.ts",
+          "packages/runtime/src/internal/transitions/types.ts",
+          "packages/runtime/src/internal/types/public/view-transitions.ts",
+          "packages/runtime/src/jsx-runtime/index.ts",
+          "packages/runtime/src/render.ts",
+          "packages/runtime/src/server/index.ts",
+          "packages/runtime/src/transitions/cssesc.ts",
+          "packages/runtime/src/types.ts",
+          "packages/runtime/tsconfig.build.json",
+          "packages/runtime/tsconfig.json",
+          "packages/runtime/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/runtime/src/**/*.prebuilt*"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Prebuild runtime template strings"
+      },
+      "build-alpinejs": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/alpinejs",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/alpinejs/package.json",
+          "packages/integrations/alpinejs/playwright.config.js",
+          "packages/integrations/alpinejs/src/**",
+          "packages/integrations/alpinejs/tsconfig.build.json",
+          "packages/integrations/alpinejs/tsconfig.json",
+          "packages/integrations/alpinejs/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/integrations/alpinejs/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/alpinejs (source/config inputs only)"
+      },
+      "build-check": {
+        "command": "pnpm run build",
+        "cwd": "packages/language-tools/astro-check",
+        "dependsOn": [
+          "workspace-config",
+          "build-language-server"
+        ],
+        "inputs": [
+          "packages/language-tools/astro-check/bin/**",
+          "packages/language-tools/astro-check/package.json",
+          "packages/language-tools/astro-check/src/**",
+          "packages/language-tools/astro-check/tsconfig.build.json",
+          "packages/language-tools/astro-check/tsconfig.json",
+          "packages/language-tools/astro-check/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/language-tools/astro-check/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/check (source/config inputs only)"
+      },
+      "build-cloudflare": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/cloudflare",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-underscore-redirects",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/cloudflare/.gitignore",
+          "packages/integrations/cloudflare/package.json",
+          "packages/integrations/cloudflare/src/**",
+          "packages/integrations/cloudflare/tsconfig.build.json",
+          "packages/integrations/cloudflare/tsconfig.json",
+          "packages/integrations/cloudflare/tsconfig.test.json",
+          "packages/integrations/cloudflare/types.d.ts",
+          "packages/integrations/cloudflare/virtual.d.ts"
+        ],
+        "outputs": [
+          "packages/integrations/cloudflare/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/cloudflare (source/config inputs only)"
+      },
+      "build-collection-storage-sqlite": {
+        "command": "pnpm run build",
+        "cwd": "packages/collection-storage-sqlite",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/collection-storage-sqlite/package.json",
+          "packages/collection-storage-sqlite/src/**",
+          "packages/collection-storage-sqlite/tsconfig.build.json",
+          "packages/collection-storage-sqlite/tsconfig.json",
+          "packages/collection-storage-sqlite/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/collection-storage-sqlite/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/collection-storage-sqlite (source/config inputs only)"
+      },
+      "build-image-napi": {
+        "command": "pnpm run build",
+        "cwd": "packages/image-napi",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/image-napi/package.json",
+          "packages/image-napi/src/**",
+          "packages/image-napi/tsconfig.build.json",
+          "packages/image-napi/tsconfig.json",
+          "packages/image-napi/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/image-napi/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/image-napi (source/config inputs only)"
+      },
+      "build-internal-helpers": {
+        "command": "pnpm run build",
+        "cwd": "packages/internal-helpers",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/internal-helpers/package.json",
+          "packages/internal-helpers/src/**",
+          "packages/internal-helpers/tsconfig.build.json",
+          "packages/internal-helpers/tsconfig.json",
+          "packages/internal-helpers/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/internal-helpers/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/internal-helpers (source/config inputs only)"
+      },
+      "build-language-server": {
+        "command": "pnpm run build",
+        "cwd": "packages/language-tools/language-server",
+        "dependsOn": [
+          "workspace-config",
+          "build-yaml2ts"
+        ],
+        "inputs": [
+          "packages/language-tools/language-server/LICENSE",
+          "packages/language-tools/language-server/bin/**",
+          "packages/language-tools/language-server/package.json",
+          "packages/language-tools/language-server/src/**",
+          "packages/language-tools/language-server/tsconfig.build.json",
+          "packages/language-tools/language-server/tsconfig.json",
+          "packages/language-tools/language-server/types/**"
+        ],
+        "outputs": [
+          "packages/language-tools/language-server/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/language-server (source/config inputs only)"
+      },
+      "build-markdoc": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/markdoc",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-prism",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/markdoc/components/**",
+          "packages/integrations/markdoc/package.json",
+          "packages/integrations/markdoc/src/**",
+          "packages/integrations/markdoc/template/**",
+          "packages/integrations/markdoc/tsconfig.build.json",
+          "packages/integrations/markdoc/tsconfig.json",
+          "packages/integrations/markdoc/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/integrations/markdoc/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/markdoc (source/config inputs only)"
+      },
+      "build-markdown-remark": {
+        "command": "pnpm run build",
+        "cwd": "packages/markdown/remark",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-prism"
+        ],
+        "inputs": [
+          "packages/markdown/remark/package.json",
+          "packages/markdown/remark/src/**",
+          "packages/markdown/remark/tsconfig.build.json",
+          "packages/markdown/remark/tsconfig.json",
+          "packages/markdown/remark/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/markdown/remark/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/markdown-remark (source/config inputs only)"
+      },
+      "build-markdown-satteri": {
+        "command": "pnpm run build",
+        "cwd": "packages/markdown/satteri",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-prism"
+        ],
+        "inputs": [
+          "packages/markdown/satteri/package.json",
+          "packages/markdown/satteri/src/**",
+          "packages/markdown/satteri/tsconfig.build.json",
+          "packages/markdown/satteri/tsconfig.json",
+          "packages/markdown/satteri/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/markdown/satteri/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/markdown-satteri (source/config inputs only)"
+      },
+      "build-mdx": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/mdx",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-markdown-remark",
+          "build-markdown-satteri",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/mdx/package.json",
+          "packages/integrations/mdx/src/**",
+          "packages/integrations/mdx/template/**",
+          "packages/integrations/mdx/tsconfig.build.json",
+          "packages/integrations/mdx/tsconfig.json",
+          "packages/integrations/mdx/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/integrations/mdx/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/mdx (source/config inputs only)"
+      },
+      "build-netlify": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/netlify",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-underscore-redirects",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/netlify/package.json",
+          "packages/integrations/netlify/src/**",
+          "packages/integrations/netlify/tsconfig.build.json",
+          "packages/integrations/netlify/tsconfig.json",
+          "packages/integrations/netlify/tsconfig.test.json",
+          "packages/integrations/netlify/virtual.d.ts"
+        ],
+        "outputs": [
+          "packages/integrations/netlify/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/netlify (source/config inputs only)"
+      },
+      "build-node": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/node",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/node/package.json",
+          "packages/integrations/node/src/**",
+          "packages/integrations/node/tsconfig.build.json",
+          "packages/integrations/node/tsconfig.json",
+          "packages/integrations/node/tsconfig.test.json",
+          "packages/integrations/node/virtual.d.ts"
+        ],
+        "outputs": [
+          "packages/integrations/node/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/node (source/config inputs only)"
+      },
+      "build-partytown": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/partytown",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/partytown/package.json",
+          "packages/integrations/partytown/src/**",
+          "packages/integrations/partytown/tsconfig.build.json",
+          "packages/integrations/partytown/tsconfig.json"
+        ],
+        "outputs": [
+          "packages/integrations/partytown/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/partytown (source/config inputs only)"
+      },
+      "build-preact": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/preact",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-preact-renderer",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/preact/package.json",
+          "packages/integrations/preact/src/**",
+          "packages/integrations/preact/tsconfig.build.json",
+          "packages/integrations/preact/tsconfig.json"
+        ],
+        "outputs": [
+          "packages/integrations/preact/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/preact (source/config inputs only)"
+      },
+      "build-preact-renderer": {
+        "command": "pnpm run build",
+        "cwd": "packages/renderers/preact",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-runtime",
+          "build-vite-plugin-astro"
+        ],
+        "inputs": [
+          "packages/renderers/preact/package.json",
+          "packages/renderers/preact/src/**",
+          "packages/renderers/preact/tsconfig.build.json",
+          "packages/renderers/preact/tsconfig.json",
+          "packages/renderers/preact/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/renderers/preact/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/preact-renderer (source/config inputs only)"
+      },
+      "build-prism": {
+        "command": "pnpm run build",
+        "cwd": "packages/astro-prism",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/astro-prism/Prism.astro",
+          "packages/astro-prism/package.json",
+          "packages/astro-prism/src/**",
+          "packages/astro-prism/tsconfig.build.json",
+          "packages/astro-prism/tsconfig.json",
+          "packages/astro-prism/virtual.d.ts"
+        ],
+        "outputs": [
+          "packages/astro-prism/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/prism (source/config inputs only)"
+      },
+      "build-react": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/react",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-react-renderer",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/react/package.json",
+          "packages/integrations/react/src/**",
+          "packages/integrations/react/tsconfig.build.json",
+          "packages/integrations/react/tsconfig.json",
+          "packages/integrations/react/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/integrations/react/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/react (source/config inputs only)"
+      },
+      "build-react-renderer": {
+        "command": "pnpm run build",
+        "cwd": "packages/renderers/react",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-runtime",
+          "build-vite-plugin-astro"
+        ],
+        "inputs": [
+          "packages/renderers/react/package.json",
+          "packages/renderers/react/src/**",
+          "packages/renderers/react/tsconfig.build.json",
+          "packages/renderers/react/tsconfig.json",
+          "packages/renderers/react/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/renderers/react/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/react-renderer (source/config inputs only)"
+      },
+      "build-rss": {
+        "command": "pnpm run build",
+        "cwd": "packages/astro-rss",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/astro-rss/package.json",
+          "packages/astro-rss/src/**",
+          "packages/astro-rss/tsconfig.build.json",
+          "packages/astro-rss/tsconfig.json",
+          "packages/astro-rss/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/astro-rss/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/rss (source/config inputs only)"
+      },
+      "build-runtime": {
+        "command": "pnpm run build",
+        "cwd": "packages/runtime",
+        "dependsOn": [
+          "workspace-config",
+          "prebuild-runtime"
+        ],
+        "inputs": [
+          "packages/runtime/package.json",
+          "packages/runtime/src/compiler/index.ts",
+          "packages/runtime/src/env.d.ts",
+          "packages/runtime/src/index.ts",
+          "packages/runtime/src/internal/client/idle.ts",
+          "packages/runtime/src/internal/client/load.ts",
+          "packages/runtime/src/internal/client/media.ts",
+          "packages/runtime/src/internal/client/only.ts",
+          "packages/runtime/src/internal/client/visible.ts",
+          "packages/runtime/src/internal/core/client-directive/default.ts",
+          "packages/runtime/src/internal/core/csp/sources.ts",
+          "packages/runtime/src/internal/core/encryption.ts",
+          "packages/runtime/src/internal/core/errors/errors-data.ts",
+          "packages/runtime/src/internal/core/errors/errors.ts",
+          "packages/runtime/src/internal/core/errors/index.ts",
+          "packages/runtime/src/internal/core/errors/printer.ts",
+          "packages/runtime/src/internal/core/errors/userError.ts",
+          "packages/runtime/src/internal/core/errors/utils.ts",
+          "packages/runtime/src/internal/core/head-propagation/boundary.ts",
+          "packages/runtime/src/internal/core/head-propagation/buffer.ts",
+          "packages/runtime/src/internal/core/head-propagation/graph.ts",
+          "packages/runtime/src/internal/core/head-propagation/policy.ts",
+          "packages/runtime/src/internal/core/head-propagation/resolver.ts",
+          "packages/runtime/src/internal/core/portable-key.ts",
+          "packages/runtime/src/internal/core/render-scope/collect.ts",
+          "packages/runtime/src/internal/core/render-scope/node-scope.ts",
+          "packages/runtime/src/internal/core/render-scope/record.ts",
+          "packages/runtime/src/internal/core/render-scope/scope.ts",
+          "packages/runtime/src/internal/core/render/slots.ts",
+          "packages/runtime/src/internal/core/routing/internal/route-errors.ts",
+          "packages/runtime/src/internal/render-setup.ts",
+          "packages/runtime/src/internal/server/astro-component.ts",
+          "packages/runtime/src/internal/server/astro-global.ts",
+          "packages/runtime/src/internal/server/astro-island-styles.ts",
+          "packages/runtime/src/internal/server/astro-island.ts",
+          "packages/runtime/src/internal/server/escape.ts",
+          "packages/runtime/src/internal/server/hydration.ts",
+          "packages/runtime/src/internal/server/jsx.ts",
+          "packages/runtime/src/internal/server/render/any.ts",
+          "packages/runtime/src/internal/server/render/astro/factory.ts",
+          "packages/runtime/src/internal/server/render/astro/head-and-content.ts",
+          "packages/runtime/src/internal/server/render/astro/index.ts",
+          "packages/runtime/src/internal/server/render/astro/instance.ts",
+          "packages/runtime/src/internal/server/render/astro/render-template.ts",
+          "packages/runtime/src/internal/server/render/astro/render.ts",
+          "packages/runtime/src/internal/server/render/common.ts",
+          "packages/runtime/src/internal/server/render/component.ts",
+          "packages/runtime/src/internal/server/render/csp.ts",
+          "packages/runtime/src/internal/server/render/dom.ts",
+          "packages/runtime/src/internal/server/render/head-propagation/runtime.ts",
+          "packages/runtime/src/internal/server/render/head.ts",
+          "packages/runtime/src/internal/server/render/index.ts",
+          "packages/runtime/src/internal/server/render/instruction.ts",
+          "packages/runtime/src/internal/server/render/page.ts",
+          "packages/runtime/src/internal/server/render/script.ts",
+          "packages/runtime/src/internal/server/render/server-islands-shared.ts",
+          "packages/runtime/src/internal/server/render/server-islands.ts",
+          "packages/runtime/src/internal/server/render/slot.ts",
+          "packages/runtime/src/internal/server/render/streaming.ts",
+          "packages/runtime/src/internal/server/render/tags.ts",
+          "packages/runtime/src/internal/server/render/template-depth.ts",
+          "packages/runtime/src/internal/server/render/util.ts",
+          "packages/runtime/src/internal/server/scripts.ts",
+          "packages/runtime/src/internal/server/serialize.ts",
+          "packages/runtime/src/internal/server/shorthash.ts",
+          "packages/runtime/src/internal/server/transition.ts",
+          "packages/runtime/src/internal/server/util.ts",
+          "packages/runtime/src/internal/transitions/events.ts",
+          "packages/runtime/src/internal/transitions/index.ts",
+          "packages/runtime/src/internal/transitions/swap-functions.ts",
+          "packages/runtime/src/internal/transitions/types.ts",
+          "packages/runtime/src/internal/types/public/view-transitions.ts",
+          "packages/runtime/src/jsx-runtime/index.ts",
+          "packages/runtime/src/render.ts",
+          "packages/runtime/src/server/index.ts",
+          "packages/runtime/src/transitions/cssesc.ts",
+          "packages/runtime/src/types.ts",
+          "packages/runtime/tsconfig.build.json",
+          "packages/runtime/tsconfig.json",
+          "packages/runtime/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/runtime/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/runtime (source/config inputs only)"
+      },
+      "build-sitemap": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/sitemap",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/sitemap/package.json",
+          "packages/integrations/sitemap/src/**",
+          "packages/integrations/sitemap/tsconfig.build.json",
+          "packages/integrations/sitemap/tsconfig.json",
+          "packages/integrations/sitemap/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/integrations/sitemap/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/sitemap (source/config inputs only)"
+      },
+      "build-solid-js": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/solid",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-solid-js-renderer",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/solid/package.json",
+          "packages/integrations/solid/src/**",
+          "packages/integrations/solid/tsconfig.build.json",
+          "packages/integrations/solid/tsconfig.json"
+        ],
+        "outputs": [
+          "packages/integrations/solid/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/solid-js (source/config inputs only)"
+      },
+      "build-solid-js-renderer": {
+        "command": "pnpm run build",
+        "cwd": "packages/renderers/solid-js",
+        "dependsOn": [
+          "workspace-config",
+          "build-runtime",
+          "build-vite-plugin-astro"
+        ],
+        "inputs": [
+          "packages/renderers/solid-js/package.json",
+          "packages/renderers/solid-js/src/**",
+          "packages/renderers/solid-js/tsconfig.build.json",
+          "packages/renderers/solid-js/tsconfig.json",
+          "packages/renderers/solid-js/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/renderers/solid-js/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/solid-js-renderer (source/config inputs only)"
+      },
+      "build-svelte": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/svelte",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-svelte-renderer",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/svelte/package.json",
+          "packages/integrations/svelte/src/**",
+          "packages/integrations/svelte/svelte-shims.d.ts",
+          "packages/integrations/svelte/tsconfig.build.json",
+          "packages/integrations/svelte/tsconfig.json",
+          "packages/integrations/svelte/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/integrations/svelte/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/svelte (source/config inputs only)"
+      },
+      "build-svelte-renderer": {
+        "command": "pnpm run build",
+        "cwd": "packages/renderers/svelte",
+        "dependsOn": [
+          "workspace-config",
+          "build-runtime",
+          "build-vite-plugin-astro"
+        ],
+        "inputs": [
+          "packages/renderers/svelte/package.json",
+          "packages/renderers/svelte/src/**",
+          "packages/renderers/svelte/tsconfig.build.json",
+          "packages/renderers/svelte/tsconfig.json",
+          "packages/renderers/svelte/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/renderers/svelte/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/svelte-renderer (source/config inputs only)"
+      },
+      "build-telemetry": {
+        "command": "pnpm run build",
+        "cwd": "packages/telemetry",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/telemetry/package.json",
+          "packages/telemetry/src/**",
+          "packages/telemetry/tsconfig.build.json",
+          "packages/telemetry/tsconfig.json",
+          "packages/telemetry/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/telemetry/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/telemetry (source/config inputs only)"
+      },
+      "build-ts-content-mapper": {
+        "command": "pnpm run build",
+        "cwd": "packages/language-tools/ts-content-mapper",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/language-tools/ts-content-mapper/package.json",
+          "packages/language-tools/ts-content-mapper/src/**",
+          "packages/language-tools/ts-content-mapper/tsconfig.build.json",
+          "packages/language-tools/ts-content-mapper/tsconfig.json",
+          "packages/language-tools/ts-content-mapper/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/language-tools/ts-content-mapper/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/ts-content-mapper (source/config inputs only)"
+      },
+      "build-ts-plugin": {
+        "command": "pnpm run build",
+        "cwd": "packages/language-tools/ts-plugin",
+        "dependsOn": [
+          "workspace-config",
+          "build-yaml2ts"
+        ],
+        "inputs": [
+          "packages/language-tools/ts-plugin/.vscode-test.mjs",
+          "packages/language-tools/ts-plugin/LICENSE",
+          "packages/language-tools/ts-plugin/package.json",
+          "packages/language-tools/ts-plugin/src/**",
+          "packages/language-tools/ts-plugin/tsconfig.build.json",
+          "packages/language-tools/ts-plugin/tsconfig.json",
+          "packages/language-tools/ts-plugin/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/language-tools/ts-plugin/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/ts-plugin (source/config inputs only)"
+      },
+      "build-underscore-redirects": {
+        "command": "pnpm run build",
+        "cwd": "packages/underscore-redirects",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/underscore-redirects/package.json",
+          "packages/underscore-redirects/src/**",
+          "packages/underscore-redirects/tsconfig.build.json",
+          "packages/underscore-redirects/tsconfig.json",
+          "packages/underscore-redirects/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/underscore-redirects/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/underscore-redirects (source/config inputs only)"
+      },
+      "build-upgrade": {
+        "command": "pnpm run build",
+        "cwd": "packages/upgrade",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/upgrade/package.json",
+          "packages/upgrade/src/**",
+          "packages/upgrade/tsconfig.build.json",
+          "packages/upgrade/tsconfig.json",
+          "packages/upgrade/tsconfig.test.json",
+          "packages/upgrade/upgrade.mjs"
+        ],
+        "outputs": [
+          "packages/upgrade/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/upgrade (source/config inputs only)"
+      },
+      "build-vercel": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/vercel",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/vercel/package.json",
+          "packages/integrations/vercel/src/**",
+          "packages/integrations/vercel/tsconfig.build.json",
+          "packages/integrations/vercel/tsconfig.json",
+          "packages/integrations/vercel/tsconfig.test.json",
+          "packages/integrations/vercel/types.d.ts",
+          "packages/integrations/vercel/virtual.d.ts"
+        ],
+        "outputs": [
+          "packages/integrations/vercel/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/vercel (source/config inputs only)"
+      },
+      "build-vite-plugin-astro": {
+        "command": "pnpm run build",
+        "cwd": "packages/vite-plugin-astro",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-runtime"
+        ],
+        "inputs": [
+          "packages/vite-plugin-astro/components/**",
+          "packages/vite-plugin-astro/package.json",
+          "packages/vite-plugin-astro/src/**",
+          "packages/vite-plugin-astro/tsconfig.build.json",
+          "packages/vite-plugin-astro/tsconfig.json",
+          "packages/vite-plugin-astro/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/vite-plugin-astro/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/vite-plugin-astro (source/config inputs only)"
+      },
+      "build-vue": {
+        "command": "pnpm run build",
+        "cwd": "packages/integrations/vue",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers",
+          "build-vue-renderer",
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/integrations/vue/package.json",
+          "packages/integrations/vue/src/**",
+          "packages/integrations/vue/tsconfig.build.json",
+          "packages/integrations/vue/tsconfig.json",
+          "packages/integrations/vue/tsconfig.test.json",
+          "packages/integrations/vue/vue-shims.d.ts"
+        ],
+        "outputs": [
+          "packages/integrations/vue/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/vue (source/config inputs only)"
+      },
+      "build-vue-renderer": {
+        "command": "pnpm run build",
+        "cwd": "packages/renderers/vue",
+        "dependsOn": [
+          "workspace-config",
+          "build-runtime",
+          "build-vite-plugin-astro"
+        ],
+        "inputs": [
+          "packages/renderers/vue/env.d.ts",
+          "packages/renderers/vue/package.json",
+          "packages/renderers/vue/src/**",
+          "packages/renderers/vue/tsconfig.build.json",
+          "packages/renderers/vue/tsconfig.json",
+          "packages/renderers/vue/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/renderers/vue/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/vue-renderer (source/config inputs only)"
+      },
+      "build-yaml2ts": {
+        "command": "pnpm run build",
+        "cwd": "packages/language-tools/yaml2ts",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/language-tools/yaml2ts/package.json",
+          "packages/language-tools/yaml2ts/src/**",
+          "packages/language-tools/yaml2ts/tsconfig.build.json",
+          "packages/language-tools/yaml2ts/tsconfig.json"
+        ],
+        "outputs": [
+          "packages/language-tools/yaml2ts/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @astrojs/yaml2ts (source/config inputs only)"
+      },
+      "build-benchmark-adapter": {
+        "command": "pnpm run build",
+        "cwd": "benchmark/packages/adapter",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "benchmark/packages/adapter/package.json",
+          "benchmark/packages/adapter/src/**",
+          "benchmark/packages/adapter/tsconfig.json"
+        ],
+        "outputs": [
+          "benchmark/packages/adapter/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @benchmark/adapter (source/config inputs only)"
+      },
+      "build-benchmark-timer": {
+        "command": "pnpm run build",
+        "cwd": "benchmark/packages/timer",
+        "dependsOn": [
+          "workspace-config",
+          "build-astro"
+        ],
+        "inputs": [
+          "benchmark/packages/timer/package.json",
+          "benchmark/packages/timer/src/**",
+          "benchmark/packages/timer/tsconfig.json"
+        ],
+        "outputs": [
+          "benchmark/packages/timer/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @benchmark/timer (source/config inputs only)"
+      },
+      "build-astro": {
+        "command": "pnpm run build",
+        "cwd": "packages/astro",
+        "dependsOn": [
+          "workspace-config",
+          "build-check",
+          "build-internal-helpers",
+          "build-markdown-remark",
+          "build-markdown-satteri",
+          "build-runtime",
+          "build-telemetry",
+          "build-vite-plugin-astro"
+        ],
+        "inputs": [
+          "packages/astro/astro-jsx.d.ts",
+          "packages/astro/bin/**",
+          "packages/astro/client.d.ts",
+          "packages/astro/components/**",
+          "packages/astro/dev-only.d.ts",
+          "packages/astro/env.d.ts",
+          "packages/astro/jsx-runtime.d.ts",
+          "packages/astro/package.json",
+          "packages/astro/playwright.config.js",
+          "packages/astro/playwright.firefox.config.js",
+          "packages/astro/src/**",
+          "packages/astro/templates/**",
+          "packages/astro/tsconfig.build.json",
+          "packages/astro/tsconfig.components.json",
+          "packages/astro/tsconfig.json",
+          "packages/astro/tsconfig.test.json",
+          "packages/astro/tsconfigs/**",
+          "packages/astro/types.d.ts",
+          "packages/astro/types/**"
+        ],
+        "outputs": [
+          "packages/astro/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build astro (source/config inputs only)"
+      },
+      "build-astro-vscode": {
+        "command": "pnpm run build",
+        "cwd": "packages/language-tools/vscode",
+        "dependsOn": [
+          "workspace-config",
+          "build-language-server",
+          "build-ts-plugin"
+        ],
+        "inputs": [
+          "packages/language-tools/vscode/.vscode-test.mjs",
+          "packages/language-tools/vscode/.vscodeignore",
+          "packages/language-tools/vscode/LICENSE",
+          "packages/language-tools/vscode/assets/**",
+          "packages/language-tools/vscode/languages/**",
+          "packages/language-tools/vscode/package.json",
+          "packages/language-tools/vscode/scripts/**",
+          "packages/language-tools/vscode/src/**",
+          "packages/language-tools/vscode/syntaxes/**",
+          "packages/language-tools/vscode/tsconfig.build.json",
+          "packages/language-tools/vscode/tsconfig.json",
+          "packages/language-tools/vscode/tsconfig.test.json",
+          "packages/language-tools/vscode/turbo.json"
+        ],
+        "outputs": [
+          "packages/language-tools/vscode/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build astro-vscode (source/config inputs only)"
+      },
+      "build-create-astro": {
+        "command": "pnpm run build",
+        "cwd": "packages/create-astro",
+        "dependsOn": [
+          "workspace-config",
+          "build-internal-helpers"
+        ],
+        "inputs": [
+          "packages/create-astro/create-astro.mjs",
+          "packages/create-astro/package.json",
+          "packages/create-astro/src/**",
+          "packages/create-astro/tsconfig.build.json",
+          "packages/create-astro/tsconfig.json",
+          "packages/create-astro/tsconfig.test.json"
+        ],
+        "outputs": [
+          "packages/create-astro/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build create-astro (source/config inputs only)"
+      },
+      "build-all": {
+        "command": "true",
+        "dependsOn": [
+          "build-alpinejs",
+          "build-check",
+          "build-cloudflare",
+          "build-collection-storage-sqlite",
+          "build-image-napi",
+          "build-internal-helpers",
+          "build-language-server",
+          "build-markdoc",
+          "build-markdown-remark",
+          "build-markdown-satteri",
+          "build-mdx",
+          "build-netlify",
+          "build-node",
+          "build-partytown",
+          "build-preact",
+          "build-preact-renderer",
+          "build-prism",
+          "build-react",
+          "build-react-renderer",
+          "build-rss",
+          "build-runtime",
+          "build-sitemap",
+          "build-solid-js",
+          "build-solid-js-renderer",
+          "build-svelte",
+          "build-svelte-renderer",
+          "build-telemetry",
+          "build-ts-content-mapper",
+          "build-ts-plugin",
+          "build-underscore-redirects",
+          "build-upgrade",
+          "build-vercel",
+          "build-vite-plugin-astro",
+          "build-vue",
+          "build-vue-renderer",
+          "build-yaml2ts",
+          "build-benchmark-adapter",
+          "build-benchmark-timer",
+          "build-astro",
+          "build-astro-vscode",
+          "build-create-astro"
+        ],
+        "cache": true,
+        "description": "Build all selected Astro packages"
+      },
+      "test-unit": {
+        "command": "pnpm --filter astro test:unit",
+        "dependsOn": [
+          "workspace-config",
+          "build-all"
+        ],
+        "inputs": [
+          ".gitignore",
+          "package.json",
+          "pnpm-lock.yaml",
+          "pnpm-workspace.yaml",
+          "scripts/package.json",
+          "tsconfig.json",
+          "turbo.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run Astro package unit tests"
+      },
+      "example-minimal": {
+        "command": "pnpm --filter @example/minimal build",
+        "dependsOn": [
+          "workspace-config",
+          "build-all"
+        ],
+        "inputs": [
+          "examples/minimal/.codesandbox/**",
+          "examples/minimal/.gitignore",
+          "examples/minimal/.vscode/**",
+          "examples/minimal/astro.config.mjs",
+          "examples/minimal/package.json",
+          "examples/minimal/public/**",
+          "examples/minimal/src/**",
+          "examples/minimal/tsconfig.json"
+        ],
+        "outputs": [
+          "examples/minimal/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build minimal example site"
+      },
+      "unit-dev": {
+        "command": "pnpm exec astro-scripts test \"test/units/render/container.test.ts\" --strip-types --teardown ./test/units/teardown.ts",
+        "cwd": "packages/astro",
+        "dependsOn": [
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/astro/test/units/render/*.ts",
+          "packages/astro/test/units/teardown.ts"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Focused Astro dev-loop unit test (container)"
+      },
+      "unit-dev-probe": {
+        "command": "pnpm exec astro-scripts test \"test/units/render/round2-probe.test.ts\" --strip-types --teardown ./test/units/teardown.ts",
+        "cwd": "packages/astro",
+        "dependsOn": [
+          "build-astro"
+        ],
+        "inputs": [
+          "packages/astro/test/units/render/*.ts",
+          "packages/astro/test/units/teardown.ts"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Focused Astro dev-loop probe unit test"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build-all",
+          "test-unit",
+          "example-minimal"
+        ],
+        "cache": false,
+        "description": "Bounded Astro validation profile"
+      }
+    }
+  }
+}

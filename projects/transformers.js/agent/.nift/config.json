@@ -1,0 +1,205 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/transformersjs-agent",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm version is pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "tsconfig.json",
+          "scripts/**"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "src-fp": {
+        "command": "true",
+        "inputs": [
+          "packages/transformers/jest.config.mjs",
+          "packages/transformers/package.json",
+          "packages/transformers/scripts/**",
+          "packages/transformers/src/**",
+          "packages/transformers/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Transformers.js source/config fingerprint"
+      },
+      "tests-fp": {
+        "command": "true",
+        "inputs": [
+          "packages/transformers/jest.config.mjs",
+          "packages/transformers/tests/**"
+        ],
+        "dependsOn": [
+          "src-fp"
+        ],
+        "cache": true,
+        "description": "Transformers.js test-source fingerprint"
+      },
+      "docs-fp": {
+        "command": "true",
+        "inputs": [
+          "packages/transformers/docs/build/**",
+          "packages/transformers/docs/scripts/**",
+          "packages/transformers/docs/snippets/**",
+          "packages/transformers/docs/source/_toctree.yml",
+          "packages/transformers/docs/source/custom_usage.md",
+          "packages/transformers/docs/source/guides/**",
+          "packages/transformers/docs/source/index.md",
+          "packages/transformers/docs/source/installation.md",
+          "packages/transformers/docs/source/integrations/**",
+          "packages/transformers/docs/source/pipelines.md",
+          "packages/transformers/docs/source/tutorials/**",
+          "packages/transformers/package.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp"
+        ],
+        "cache": true,
+        "description": "Transformers.js docs source/scripts/source-JSDoc fingerprint"
+      },
+      "bundle": {
+        "command": "node scripts/build.mjs",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "src-fp"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/transformers/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Bundle transformers.js (source fingerprint-driven)"
+      },
+      "typegen": {
+        "command": "pnpm run typegen",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "src-fp"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/transformers/types/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Generate TypeScript declarations (source fingerprint-driven)"
+      },
+      "build": {
+        "command": "true",
+        "dependsOn": [
+          "bundle",
+          "typegen"
+        ],
+        "cache": false,
+        "description": "Build bundle and declarations"
+      },
+      "docs-generate": {
+        "command": "node ./docs/scripts/generate-all.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "docs-fp"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/transformers/docs/source/api/**",
+          "README.md",
+          ".ai/skills/transformers-js/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Generate API docs, skill references and README"
+      },
+      "docs-validate": {
+        "command": "node ./docs/scripts/validate.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "docs-generate",
+          "docs-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Validate generated docs, links and anchors"
+      },
+      "unit": {
+        "command": "node --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand tests/exports.test.js tests/utils/tensor.test.js tests/utils/maths.test.js tests/utils/random.test.js tests/utils/lru_cache.test.js tests/utils/cache_mutation.test.js tests/utils/model_registry.test.js tests/utils/tensor_ops.test.js tests/utils/chat_parsing.test.js tests/utils/chat_parsing_regex.test.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Bounded offline Jest unit test profile (555 tests; fingerprint-driven)"
+      },
+      "unit-dev": {
+        "command": "node --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand tests/utils/tensor.test.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Focused Jest dev-loop test (tensor)"
+      },
+      "unit-dev-probe": {
+        "command": "node --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand tests/utils/round2-probe.test.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Focused Jest dev-loop probe test"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build",
+          "unit",
+          "docs-generate",
+          "docs-validate"
+        ],
+        "cache": false,
+        "description": "Bounded Transformers.js validation profile"
+      }
+    }
+  }
+}

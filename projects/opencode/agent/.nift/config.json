@@ -1,0 +1,2733 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/opencode-agent",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version",
+          "bun --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node and Bun toolchain fingerprint"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "bun.lock",
+          "bunfig.toml",
+          "tsconfig.json",
+          ".npmrc",
+          ".gitignore",
+          "patches/**",
+          ".github/actions/setup-bun/**",
+          ".github/workflows/check.yml",
+          ".github/workflows/check-test.yml"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "lint-config": {
+        "command": "true",
+        "inputs": [
+          "script/**"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Root lint script fingerprint"
+      },
+      "src-fp-ai": {
+        "command": "true",
+        "inputs": [
+          "packages/ai/package.json",
+          "packages/ai/script/**",
+          "packages/ai/src/**",
+          "packages/ai/tsconfig.build.json",
+          "packages/ai/tsconfig.json",
+          "packages/ai/tsconfig.types.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-http-recorder"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/ai (docs and top-level tests excluded)"
+      },
+      "test-fp-ai": {
+        "command": "true",
+        "inputs": [
+          "packages/ai/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-ai"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/ai"
+      },
+      "src-fp-cli": {
+        "command": "true",
+        "inputs": [
+          "packages/cli/Dockerfile",
+          "packages/cli/bin/**",
+          "packages/cli/bunfig.toml",
+          "packages/cli/dev/**",
+          "packages/cli/package.json",
+          "packages/cli/script/**",
+          "packages/cli/src/**",
+          "packages/cli/tsconfig.json",
+          "packages/cli/vite.node.config.ts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-client",
+          "src-fp-plugin",
+          "src-fp-protocol",
+          "src-fp-pty",
+          "src-fp-schema",
+          "src-fp-script",
+          "src-fp-server",
+          "src-fp-tui",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/cli (docs and top-level tests excluded)"
+      },
+      "test-fp-cli": {
+        "command": "true",
+        "inputs": [
+          "packages/cli/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-cli"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/cli"
+      },
+      "src-fp-cli-rs": {
+        "command": "true",
+        "inputs": [
+          "packages/cli-rs/.cargo/**",
+          "packages/cli-rs/.gitignore",
+          "packages/cli-rs/Cargo.lock",
+          "packages/cli-rs/Cargo.toml",
+          "packages/cli-rs/assets/**",
+          "packages/cli-rs/clippy.toml",
+          "packages/cli-rs/crates/**",
+          "packages/cli-rs/deny.toml",
+          "packages/cli-rs/deps-allow.txt",
+          "packages/cli-rs/package.json",
+          "packages/cli-rs/parity/**",
+          "packages/cli-rs/rust-toolchain.toml",
+          "packages/cli-rs/rustfmt.toml",
+          "packages/cli-rs/script/**",
+          "packages/cli-rs/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-httpapi-codegen",
+          "src-fp-plugin",
+          "src-fp-protocol",
+          "src-fp-tui"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/cli-rs (docs and top-level tests excluded)"
+      },
+      "src-fp-client": {
+        "command": "true",
+        "inputs": [
+          "packages/client/package.json",
+          "packages/client/script/**",
+          "packages/client/src/**",
+          "packages/client/tsconfig.build.json",
+          "packages/client/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-httpapi-codegen",
+          "src-fp-protocol",
+          "src-fp-schema"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/client (docs and top-level tests excluded)"
+      },
+      "test-fp-client": {
+        "command": "true",
+        "inputs": [
+          "packages/client/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-client"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/client"
+      },
+      "src-fp-codemode": {
+        "command": "true",
+        "inputs": [
+          "packages/codemode/package.json",
+          "packages/codemode/script/**",
+          "packages/codemode/src/**",
+          "packages/codemode/tsconfig.build.json",
+          "packages/codemode/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/codemode (docs and top-level tests excluded)"
+      },
+      "test-fp-codemode": {
+        "command": "true",
+        "inputs": [
+          "packages/codemode/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-codemode"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/codemode"
+      },
+      "src-fp-core": {
+        "command": "true",
+        "inputs": [
+          "packages/core/bunfig.toml",
+          "packages/core/drizzle.config.ts",
+          "packages/core/models/**",
+          "packages/core/package.json",
+          "packages/core/perf/**",
+          "packages/core/schema.json",
+          "packages/core/script/**",
+          "packages/core/src/**",
+          "packages/core/tsconfig.build.json",
+          "packages/core/tsconfig.json",
+          "packages/core/tsconfig.tests.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-ai",
+          "src-fp-codemode",
+          "src-fp-http-recorder",
+          "src-fp-plugin",
+          "src-fp-pty",
+          "src-fp-schema",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/core (docs and top-level tests excluded)"
+      },
+      "test-fp-core": {
+        "command": "true",
+        "inputs": [
+          "packages/core/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-core"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/core"
+      },
+      "src-fp-data": {
+        "command": "true",
+        "inputs": [
+          "services/data/.gitignore",
+          "services/data/cloudflare.config.ts",
+          "services/data/og.config.ts",
+          "services/data/package.json",
+          "services/data/script/**",
+          "services/data/stage.ts",
+          "services/data/sync.config.ts",
+          "services/data/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-data-app",
+          "src-fp-data-server"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/data (docs and top-level tests excluded)"
+      },
+      "src-fp-data-app": {
+        "command": "true",
+        "inputs": [
+          "packages/data/app/.gitignore",
+          "packages/data/app/app.config.ts",
+          "packages/data/app/bunfig.toml",
+          "packages/data/app/package.json",
+          "packages/data/app/public/**",
+          "packages/data/app/script/**",
+          "packages/data/app/src/**",
+          "packages/data/app/tsconfig.json",
+          "packages/data/app/vite.config.ts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-data-core",
+          "src-fp-locale",
+          "src-fp-nav-menus",
+          "src-fp-ui"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/data-app (docs and top-level tests excluded)"
+      },
+      "test-fp-data-app": {
+        "command": "true",
+        "inputs": [
+          "packages/data/app/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-data-app"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/data-app"
+      },
+      "src-fp-data-core": {
+        "command": "true",
+        "inputs": [
+          "packages/data/core/drizzle.config.ts",
+          "packages/data/core/migrations/**",
+          "packages/data/core/package.json",
+          "packages/data/core/src/**",
+          "packages/data/core/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/data-core (docs and top-level tests excluded)"
+      },
+      "src-fp-data-server": {
+        "command": "true",
+        "inputs": [
+          "packages/data/server/package.json",
+          "packages/data/server/src/**",
+          "packages/data/server/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-data-core"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/data-server (docs and top-level tests excluded)"
+      },
+      "src-fp-files": {
+        "command": "true",
+        "inputs": [
+          "services/files/.gitignore",
+          "services/files/package.json",
+          "services/files/src/**",
+          "services/files/tsconfig.json",
+          "services/files/wrangler.jsonc"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/files (docs and top-level tests excluded)"
+      },
+      "src-fp-http-recorder": {
+        "command": "true",
+        "inputs": [
+          "packages/http-recorder/package.json",
+          "packages/http-recorder/script/**",
+          "packages/http-recorder/src/**",
+          "packages/http-recorder/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/http-recorder (docs and top-level tests excluded)"
+      },
+      "test-fp-http-recorder": {
+        "command": "true",
+        "inputs": [
+          "packages/http-recorder/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-http-recorder"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/http-recorder"
+      },
+      "src-fp-httpapi-codegen": {
+        "command": "true",
+        "inputs": [
+          "packages/httpapi-codegen/package.json",
+          "packages/httpapi-codegen/src/**",
+          "packages/httpapi-codegen/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/httpapi-codegen (docs and top-level tests excluded)"
+      },
+      "test-fp-httpapi-codegen": {
+        "command": "true",
+        "inputs": [
+          "packages/httpapi-codegen/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-httpapi-codegen"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/httpapi-codegen"
+      },
+      "src-fp-latex": {
+        "command": "true",
+        "inputs": [
+          "packages/latex/package.json",
+          "packages/latex/src/**",
+          "packages/latex/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/latex (docs and top-level tests excluded)"
+      },
+      "src-fp-legacy": {
+        "command": "true",
+        "inputs": [
+          "services/legacy/.gitignore",
+          "services/legacy/cloudflare.config.ts",
+          "services/legacy/package.json",
+          "services/legacy/src/**",
+          "services/legacy/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/legacy (docs and top-level tests excluded)"
+      },
+      "test-fp-legacy": {
+        "command": "true",
+        "inputs": [
+          "services/legacy/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-legacy"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/legacy"
+      },
+      "src-fp-locale": {
+        "command": "true",
+        "inputs": [
+          "packages/locale/bunfig.toml",
+          "packages/locale/package.json",
+          "packages/locale/src/**",
+          "packages/locale/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/locale (docs and top-level tests excluded)"
+      },
+      "test-fp-locale": {
+        "command": "true",
+        "inputs": [
+          "packages/locale/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-locale"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/locale"
+      },
+      "src-fp-merman": {
+        "command": "true",
+        "inputs": [
+          "packages/merman/package.json",
+          "packages/merman/script/**",
+          "packages/merman/src/**",
+          "packages/merman/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/merman (docs and top-level tests excluded)"
+      },
+      "src-fp-nav-menus": {
+        "command": "true",
+        "inputs": [
+          "packages/nav-menus/bunfig.toml",
+          "packages/nav-menus/package.json",
+          "packages/nav-menus/script/**",
+          "packages/nav-menus/src/**",
+          "packages/nav-menus/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/nav-menus (docs and top-level tests excluded)"
+      },
+      "test-fp-nav-menus": {
+        "command": "true",
+        "inputs": [
+          "packages/nav-menus/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-nav-menus"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/nav-menus"
+      },
+      "src-fp-plugin": {
+        "command": "true",
+        "inputs": [
+          "packages/plugin/.gitignore",
+          "packages/plugin/gui-experimental/**",
+          "packages/plugin/package.json",
+          "packages/plugin/script/**",
+          "packages/plugin/src/**",
+          "packages/plugin/tsconfig.build.json",
+          "packages/plugin/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-ai",
+          "src-fp-client",
+          "src-fp-protocol",
+          "src-fp-schema",
+          "src-fp-theme",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/plugin (docs and top-level tests excluded)"
+      },
+      "test-fp-plugin": {
+        "command": "true",
+        "inputs": [
+          "packages/plugin/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/plugin"
+      },
+      "src-fp-plugin-cloudflare-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/cloudflare-artifacts/bunfig.toml",
+          "packages/plugins/cloudflare-artifacts/index.ts",
+          "packages/plugins/cloudflare-artifacts/package.json",
+          "packages/plugins/cloudflare-artifacts/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-core",
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/plugin-cloudflare-artifacts (docs and top-level tests excluded)"
+      },
+      "test-fp-plugin-cloudflare-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/cloudflare-artifacts/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-plugin-cloudflare-artifacts"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/plugin-cloudflare-artifacts"
+      },
+      "src-fp-plugin-figma": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/figma/index.ts",
+          "packages/plugins/figma/package.json",
+          "packages/plugins/figma/script/**",
+          "packages/plugins/figma/skills/**",
+          "packages/plugins/figma/skills-source.json",
+          "packages/plugins/figma/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/plugin-figma (docs and top-level tests excluded)"
+      },
+      "src-fp-plugin-s3-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/s3-artifacts/bunfig.toml",
+          "packages/plugins/s3-artifacts/index.ts",
+          "packages/plugins/s3-artifacts/package.json",
+          "packages/plugins/s3-artifacts/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-core",
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/plugin-s3-artifacts (docs and top-level tests excluded)"
+      },
+      "test-fp-plugin-s3-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/s3-artifacts/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-plugin-s3-artifacts"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/plugin-s3-artifacts"
+      },
+      "src-fp-plugin-vercel-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/vercel-artifacts/bunfig.toml",
+          "packages/plugins/vercel-artifacts/index.ts",
+          "packages/plugins/vercel-artifacts/package.json",
+          "packages/plugins/vercel-artifacts/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-core",
+          "src-fp-plugin"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/plugin-vercel-artifacts (docs and top-level tests excluded)"
+      },
+      "test-fp-plugin-vercel-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/vercel-artifacts/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-plugin-vercel-artifacts"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/plugin-vercel-artifacts"
+      },
+      "src-fp-protocol": {
+        "command": "true",
+        "inputs": [
+          "packages/protocol/openapi.json",
+          "packages/protocol/package.json",
+          "packages/protocol/script/**",
+          "packages/protocol/src/**",
+          "packages/protocol/tsconfig.build.json",
+          "packages/protocol/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-schema"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/protocol (docs and top-level tests excluded)"
+      },
+      "test-fp-protocol": {
+        "command": "true",
+        "inputs": [
+          "packages/protocol/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-protocol"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/protocol"
+      },
+      "src-fp-pty": {
+        "command": "true",
+        "inputs": [
+          "packages/process-daemon/npm/bin/**",
+          "packages/process-daemon/npm/index.d.ts",
+          "packages/process-daemon/npm/index.js",
+          "packages/process-daemon/npm/package.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/pty (docs and top-level tests excluded)"
+      },
+      "src-fp-schema": {
+        "command": "true",
+        "inputs": [
+          "packages/schema/package.json",
+          "packages/schema/script/**",
+          "packages/schema/src/**",
+          "packages/schema/tsconfig.build.json",
+          "packages/schema/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/schema (docs and top-level tests excluded)"
+      },
+      "test-fp-schema": {
+        "command": "true",
+        "inputs": [
+          "packages/schema/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-schema"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/schema"
+      },
+      "src-fp-script": {
+        "command": "true",
+        "inputs": [
+          "packages/script/package.json",
+          "packages/script/src/**",
+          "packages/script/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/script (docs and top-level tests excluded)"
+      },
+      "test-fp-script": {
+        "command": "true",
+        "inputs": [
+          "packages/script/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-script"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/script"
+      },
+      "src-fp-sdk": {
+        "command": "true",
+        "inputs": [
+          "packages/sdk/package.json",
+          "packages/sdk/script/**",
+          "packages/sdk/src/**",
+          "packages/sdk/tsconfig.build.json",
+          "packages/sdk/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-ai",
+          "src-fp-client",
+          "src-fp-core",
+          "src-fp-httpapi-codegen",
+          "src-fp-plugin",
+          "src-fp-protocol",
+          "src-fp-schema",
+          "src-fp-server",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/sdk (docs and top-level tests excluded)"
+      },
+      "test-fp-sdk": {
+        "command": "true",
+        "inputs": [
+          "packages/sdk/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-sdk"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/sdk"
+      },
+      "src-fp-server": {
+        "command": "true",
+        "inputs": [
+          "packages/server/package.json",
+          "packages/server/script/**",
+          "packages/server/src/**",
+          "packages/server/tsconfig.build.json",
+          "packages/server/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-client",
+          "src-fp-core",
+          "src-fp-plugin",
+          "src-fp-protocol",
+          "src-fp-pty",
+          "src-fp-schema",
+          "src-fp-simulation",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/server (docs and top-level tests excluded)"
+      },
+      "test-fp-server": {
+        "command": "true",
+        "inputs": [
+          "packages/server/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-server"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/server"
+      },
+      "src-fp-simulation": {
+        "command": "true",
+        "inputs": [
+          "packages/simulation/package.json",
+          "packages/simulation/script/**",
+          "packages/simulation/src/**",
+          "packages/simulation/tsconfig.build.json",
+          "packages/simulation/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-ai",
+          "src-fp-core",
+          "src-fp-plugin",
+          "src-fp-protocol",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/simulation (docs and top-level tests excluded)"
+      },
+      "test-fp-simulation": {
+        "command": "true",
+        "inputs": [
+          "packages/simulation/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-simulation"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/simulation"
+      },
+      "src-fp-site": {
+        "command": "true",
+        "inputs": [
+          "services/site/.gitignore",
+          "services/site/cloudflare.config.ts",
+          "services/site/media-manifest.txt",
+          "services/site/package.json",
+          "services/site/perf/**",
+          "services/site/public/**",
+          "services/site/script/**",
+          "services/site/src/**",
+          "services/site/strobe.json",
+          "services/site/textjs/**",
+          "services/site/tsconfig.json",
+          "services/site/vite.config.ts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-locale",
+          "src-fp-nav-menus",
+          "src-fp-ui"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/site (docs and top-level tests excluded)"
+      },
+      "test-fp-site": {
+        "command": "true",
+        "inputs": [
+          "services/site/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-site"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/site"
+      },
+      "src-fp-theme": {
+        "command": "true",
+        "inputs": [
+          "packages/theme/package.json",
+          "packages/theme/script/**",
+          "packages/theme/src/**",
+          "packages/theme/tsconfig.build.json",
+          "packages/theme/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/theme (docs and top-level tests excluded)"
+      },
+      "test-fp-theme": {
+        "command": "true",
+        "inputs": [
+          "packages/theme/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-theme"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/theme"
+      },
+      "src-fp-tui": {
+        "command": "true",
+        "inputs": [
+          "packages/tui/bunfig.toml",
+          "packages/tui/package.json",
+          "packages/tui/perf/**",
+          "packages/tui/src/**",
+          "packages/tui/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-client",
+          "src-fp-core",
+          "src-fp-latex",
+          "src-fp-merman",
+          "src-fp-plugin",
+          "src-fp-schema",
+          "src-fp-simulation",
+          "src-fp-theme",
+          "src-fp-ui",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/tui (docs and top-level tests excluded)"
+      },
+      "test-fp-tui": {
+        "command": "true",
+        "inputs": [
+          "packages/tui/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-tui"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/tui"
+      },
+      "src-fp-ui": {
+        "command": "true",
+        "inputs": [
+          "packages/ui/.gitignore",
+          "packages/ui/bunfig.toml",
+          "packages/ui/package.json",
+          "packages/ui/perf/**",
+          "packages/ui/script/**",
+          "packages/ui/src/**",
+          "packages/ui/tsconfig.build.json",
+          "packages/ui/tsconfig.json",
+          "packages/ui/vite.config.ts"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/ui (docs and top-level tests excluded)"
+      },
+      "test-fp-ui": {
+        "command": "true",
+        "inputs": [
+          "packages/ui/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-ui"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/ui"
+      },
+      "src-fp-update": {
+        "command": "true",
+        "inputs": [
+          "services/update/migrations/**",
+          "services/update/package.json",
+          "services/update/src/**",
+          "services/update/tsconfig.json",
+          "services/update/wrangler.jsonc"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/update (docs and top-level tests excluded)"
+      },
+      "test-fp-update": {
+        "command": "true",
+        "inputs": [
+          "services/update/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-update"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/update"
+      },
+      "src-fp-util": {
+        "command": "true",
+        "inputs": [
+          "packages/util/package.json",
+          "packages/util/script/**",
+          "packages/util/src/**",
+          "packages/util/tsconfig.build.json",
+          "packages/util/tsconfig.dist.json",
+          "packages/util/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @opencode/util (docs and top-level tests excluded)"
+      },
+      "test-fp-util": {
+        "command": "true",
+        "inputs": [
+          "packages/util/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-util"
+        ],
+        "cache": true,
+        "description": "Test-file fingerprint for @opencode/util"
+      },
+      "src-fp-rune-desktop-perf": {
+        "command": "true",
+        "inputs": [
+          "packages/desktop/perf/binary-size.bench.ts",
+          "packages/desktop/perf/bun.lock",
+          "packages/desktop/perf/busy-fixture.ts",
+          "packages/desktop/perf/content.bench.ts",
+          "packages/desktop/perf/desktop-profile.ts",
+          "packages/desktop/perf/helpers/**",
+          "packages/desktop/perf/interactions-headless.bench.ts",
+          "packages/desktop/perf/interactions.bench.ts",
+          "packages/desktop/perf/launch-spans.ts",
+          "packages/desktop/perf/launch.bench.ts",
+          "packages/desktop/perf/linux-launch.ts",
+          "packages/desktop/perf/linux-pages.ts",
+          "packages/desktop/perf/macos-open.ts",
+          "packages/desktop/perf/mock-server.ts",
+          "packages/desktop/perf/package.json",
+          "packages/desktop/perf/pre-release.ts",
+          "packages/desktop/perf/streaming.bench.ts",
+          "packages/desktop/perf/tab-switch-after.jsonl",
+          "packages/desktop/perf/tab-switch-before.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-after.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-before.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-merged.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-stress-after.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-stress-before.jsonl",
+          "packages/desktop/perf/tab-switch.mjs",
+          "packages/desktop/perf/update-restart.bench.ts"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for rune-desktop-perf (docs and top-level tests excluded)"
+      },
+      "test-ai": {
+        "command": "bun run test",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "test-fp-ai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/ai (fingerprint-driven)"
+      },
+      "test-client": {
+        "command": "bun run test",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "test-fp-client"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/client (fingerprint-driven)"
+      },
+      "test-codemode": {
+        "command": "bun run test",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "test-fp-codemode"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/codemode (fingerprint-driven)"
+      },
+      "test-data-app": {
+        "command": "bun run test",
+        "cwd": "packages/data/app",
+        "dependsOn": [
+          "test-fp-data-app"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/data-app (fingerprint-driven)"
+      },
+      "test-data-core": {
+        "command": "bun run test",
+        "cwd": "packages/data/core",
+        "dependsOn": [
+          "src-fp-data-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/data-core (fingerprint-driven)"
+      },
+      "test-data-server": {
+        "command": "bun run test",
+        "cwd": "packages/data/server",
+        "dependsOn": [
+          "src-fp-data-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/data-server (fingerprint-driven)"
+      },
+      "test-http-recorder": {
+        "command": "bun run test",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "test-fp-http-recorder"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/http-recorder (fingerprint-driven)"
+      },
+      "test-httpapi-codegen": {
+        "command": "bun run test",
+        "cwd": "packages/httpapi-codegen",
+        "dependsOn": [
+          "test-fp-httpapi-codegen"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/httpapi-codegen (fingerprint-driven)"
+      },
+      "test-latex": {
+        "command": "bun run test",
+        "cwd": "packages/latex",
+        "dependsOn": [
+          "src-fp-latex"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/latex (fingerprint-driven)"
+      },
+      "test-legacy": {
+        "command": "bun run test",
+        "cwd": "services/legacy",
+        "dependsOn": [
+          "test-fp-legacy"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/legacy (fingerprint-driven)"
+      },
+      "test-locale": {
+        "command": "bun run test",
+        "cwd": "packages/locale",
+        "dependsOn": [
+          "test-fp-locale"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/locale (fingerprint-driven)"
+      },
+      "test-merman": {
+        "command": "bun run test",
+        "cwd": "packages/merman",
+        "dependsOn": [
+          "src-fp-merman"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/merman (fingerprint-driven)"
+      },
+      "test-nav-menus": {
+        "command": "bun run test",
+        "cwd": "packages/nav-menus",
+        "dependsOn": [
+          "test-fp-nav-menus"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/nav-menus (fingerprint-driven)"
+      },
+      "test-plugin": {
+        "command": "bun run test",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "test-fp-plugin"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin (fingerprint-driven)"
+      },
+      "test-plugin-cloudflare-artifacts": {
+        "command": "bun run test",
+        "cwd": "packages/plugins/cloudflare-artifacts",
+        "dependsOn": [
+          "test-fp-plugin-cloudflare-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin-cloudflare-artifacts (fingerprint-driven)"
+      },
+      "test-plugin-s3-artifacts": {
+        "command": "bun run test",
+        "cwd": "packages/plugins/s3-artifacts",
+        "dependsOn": [
+          "test-fp-plugin-s3-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin-s3-artifacts (fingerprint-driven)"
+      },
+      "test-plugin-vercel-artifacts": {
+        "command": "bun run test",
+        "cwd": "packages/plugins/vercel-artifacts",
+        "dependsOn": [
+          "test-fp-plugin-vercel-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin-vercel-artifacts (fingerprint-driven)"
+      },
+      "test-protocol": {
+        "command": "bun run test",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "test-fp-protocol"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/protocol (fingerprint-driven)"
+      },
+      "test-schema": {
+        "command": "bun run test",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "test-fp-schema"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/schema (fingerprint-driven)"
+      },
+      "test-script": {
+        "command": "bun run test",
+        "cwd": "packages/script",
+        "dependsOn": [
+          "test-fp-script"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/script (fingerprint-driven)"
+      },
+      "test-sdk": {
+        "command": "bun run test",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "test-fp-sdk"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/sdk (fingerprint-driven)"
+      },
+      "test-server": {
+        "command": "bun run test",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "test-fp-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/server (fingerprint-driven)"
+      },
+      "test-simulation": {
+        "command": "bun run test",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "test-fp-simulation"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/simulation (fingerprint-driven)"
+      },
+      "test-theme": {
+        "command": "bun run test",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "test-fp-theme"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/theme (fingerprint-driven)"
+      },
+      "test-ui": {
+        "command": "bun run test",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "test-fp-ui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/ui (fingerprint-driven)"
+      },
+      "test-util": {
+        "command": "bun run test",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "test-fp-util"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/util (fingerprint-driven)"
+      },
+      "typecheck-ai": {
+        "command": "bun run typecheck",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "src-fp-ai",
+          "test-fp-ai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/ai (fingerprint-driven)"
+      },
+      "typecheck-cli": {
+        "command": "bun run typecheck",
+        "cwd": "packages/cli",
+        "dependsOn": [
+          "src-fp-cli",
+          "test-fp-cli"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/cli (fingerprint-driven)"
+      },
+      "typecheck-cli-rs": {
+        "command": "bun run typecheck",
+        "cwd": "packages/cli-rs",
+        "dependsOn": [
+          "src-fp-cli-rs"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/cli-rs (fingerprint-driven)"
+      },
+      "typecheck-client": {
+        "command": "bun run typecheck",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "src-fp-client",
+          "test-fp-client"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/client (fingerprint-driven)"
+      },
+      "typecheck-codemode": {
+        "command": "bun run typecheck",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "src-fp-codemode",
+          "test-fp-codemode"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/codemode (fingerprint-driven)"
+      },
+      "typecheck-core": {
+        "command": "bun run typecheck",
+        "cwd": "packages/core",
+        "dependsOn": [
+          "src-fp-core",
+          "test-fp-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/core (fingerprint-driven)"
+      },
+      "typecheck-data": {
+        "command": "bun run typecheck",
+        "cwd": "services/data",
+        "dependsOn": [
+          "src-fp-data"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data (fingerprint-driven)"
+      },
+      "typecheck-data-app": {
+        "command": "bun run typecheck",
+        "cwd": "packages/data/app",
+        "dependsOn": [
+          "src-fp-data-app",
+          "test-fp-data-app"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data-app (fingerprint-driven)"
+      },
+      "typecheck-data-core": {
+        "command": "bun run typecheck",
+        "cwd": "packages/data/core",
+        "dependsOn": [
+          "src-fp-data-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data-core (fingerprint-driven)"
+      },
+      "typecheck-data-server": {
+        "command": "bun run typecheck",
+        "cwd": "packages/data/server",
+        "dependsOn": [
+          "src-fp-data-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data-server (fingerprint-driven)"
+      },
+      "typecheck-files": {
+        "command": "bun run typecheck",
+        "cwd": "services/files",
+        "dependsOn": [
+          "src-fp-files"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/files (fingerprint-driven)"
+      },
+      "typecheck-http-recorder": {
+        "command": "bun run typecheck",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "src-fp-http-recorder",
+          "test-fp-http-recorder"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/http-recorder (fingerprint-driven)"
+      },
+      "typecheck-httpapi-codegen": {
+        "command": "bun run typecheck",
+        "cwd": "packages/httpapi-codegen",
+        "dependsOn": [
+          "src-fp-httpapi-codegen",
+          "test-fp-httpapi-codegen"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/httpapi-codegen (fingerprint-driven)"
+      },
+      "typecheck-latex": {
+        "command": "bun run typecheck",
+        "cwd": "packages/latex",
+        "dependsOn": [
+          "src-fp-latex"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/latex (fingerprint-driven)"
+      },
+      "typecheck-legacy": {
+        "command": "bun run typecheck",
+        "cwd": "services/legacy",
+        "dependsOn": [
+          "src-fp-legacy",
+          "test-fp-legacy"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/legacy (fingerprint-driven)"
+      },
+      "typecheck-locale": {
+        "command": "bun run typecheck",
+        "cwd": "packages/locale",
+        "dependsOn": [
+          "src-fp-locale",
+          "test-fp-locale"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/locale (fingerprint-driven)"
+      },
+      "typecheck-merman": {
+        "command": "bun run typecheck",
+        "cwd": "packages/merman",
+        "dependsOn": [
+          "src-fp-merman"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/merman (fingerprint-driven)"
+      },
+      "typecheck-nav-menus": {
+        "command": "bun run typecheck",
+        "cwd": "packages/nav-menus",
+        "dependsOn": [
+          "src-fp-nav-menus",
+          "test-fp-nav-menus"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/nav-menus (fingerprint-driven)"
+      },
+      "typecheck-plugin": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "src-fp-plugin",
+          "test-fp-plugin"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin (fingerprint-driven)"
+      },
+      "typecheck-plugin-cloudflare-artifacts": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/cloudflare-artifacts",
+        "dependsOn": [
+          "src-fp-plugin-cloudflare-artifacts",
+          "test-fp-plugin-cloudflare-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-cloudflare-artifacts (fingerprint-driven)"
+      },
+      "typecheck-plugin-figma": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/figma",
+        "dependsOn": [
+          "src-fp-plugin-figma"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-figma (fingerprint-driven)"
+      },
+      "typecheck-plugin-s3-artifacts": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/s3-artifacts",
+        "dependsOn": [
+          "src-fp-plugin-s3-artifacts",
+          "test-fp-plugin-s3-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-s3-artifacts (fingerprint-driven)"
+      },
+      "typecheck-plugin-vercel-artifacts": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/vercel-artifacts",
+        "dependsOn": [
+          "src-fp-plugin-vercel-artifacts",
+          "test-fp-plugin-vercel-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-vercel-artifacts (fingerprint-driven)"
+      },
+      "typecheck-protocol": {
+        "command": "bun run typecheck",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "src-fp-protocol",
+          "test-fp-protocol"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/protocol (fingerprint-driven)"
+      },
+      "typecheck-schema": {
+        "command": "bun run typecheck",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "src-fp-schema",
+          "test-fp-schema"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/schema (fingerprint-driven)"
+      },
+      "typecheck-sdk": {
+        "command": "bun run typecheck",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "src-fp-sdk",
+          "test-fp-sdk"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/sdk (fingerprint-driven)"
+      },
+      "typecheck-server": {
+        "command": "bun run typecheck",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "src-fp-server",
+          "test-fp-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/server (fingerprint-driven)"
+      },
+      "typecheck-simulation": {
+        "command": "bun run typecheck",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "src-fp-simulation",
+          "test-fp-simulation"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/simulation (fingerprint-driven)"
+      },
+      "typecheck-site": {
+        "command": "bun run typecheck",
+        "cwd": "services/site",
+        "dependsOn": [
+          "src-fp-site",
+          "test-fp-site"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/site (fingerprint-driven)"
+      },
+      "typecheck-theme": {
+        "command": "bun run typecheck",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "src-fp-theme",
+          "test-fp-theme"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/theme (fingerprint-driven)"
+      },
+      "typecheck-tui": {
+        "command": "bun run typecheck",
+        "cwd": "packages/tui",
+        "dependsOn": [
+          "src-fp-tui",
+          "test-fp-tui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/tui (fingerprint-driven)"
+      },
+      "typecheck-ui": {
+        "command": "bun run typecheck",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "src-fp-ui",
+          "test-fp-ui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/ui (fingerprint-driven)"
+      },
+      "typecheck-update": {
+        "command": "bun run typecheck",
+        "cwd": "services/update",
+        "dependsOn": [
+          "src-fp-update",
+          "test-fp-update"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/update (fingerprint-driven)"
+      },
+      "typecheck-util": {
+        "command": "bun run typecheck",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "src-fp-util",
+          "test-fp-util"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/util (fingerprint-driven)"
+      },
+      "typecheck-tsc-ai": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "src-fp-ai",
+          "test-fp-ai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/ai (fingerprint-driven)"
+      },
+      "typecheck-tsc-cli": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/cli",
+        "dependsOn": [
+          "src-fp-cli",
+          "test-fp-cli",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/cli (fingerprint-driven)"
+      },
+      "typecheck-tsc-cli-rs": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/cli-rs",
+        "dependsOn": [
+          "src-fp-cli-rs"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/cli-rs (fingerprint-driven)"
+      },
+      "typecheck-tsc-client": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "src-fp-client",
+          "test-fp-client"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/client (fingerprint-driven)"
+      },
+      "typecheck-tsc-codemode": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "src-fp-codemode",
+          "test-fp-codemode"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/codemode (fingerprint-driven)"
+      },
+      "typecheck-tsc-core": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/core",
+        "dependsOn": [
+          "src-fp-core",
+          "test-fp-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/core (fingerprint-driven)"
+      },
+      "typecheck-tsc-data": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/data",
+        "dependsOn": [
+          "src-fp-data"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data (fingerprint-driven)"
+      },
+      "typecheck-tsc-data-app": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/data/app",
+        "dependsOn": [
+          "src-fp-data-app",
+          "test-fp-data-app"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data-app (fingerprint-driven)"
+      },
+      "typecheck-tsc-data-core": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/data/core",
+        "dependsOn": [
+          "src-fp-data-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data-core (fingerprint-driven)"
+      },
+      "typecheck-tsc-data-server": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/data/server",
+        "dependsOn": [
+          "src-fp-data-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data-server (fingerprint-driven)"
+      },
+      "typecheck-tsc-files": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/files",
+        "dependsOn": [
+          "src-fp-files"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/files (fingerprint-driven)"
+      },
+      "typecheck-tsc-http-recorder": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "src-fp-http-recorder",
+          "test-fp-http-recorder"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/http-recorder (fingerprint-driven)"
+      },
+      "typecheck-tsc-httpapi-codegen": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/httpapi-codegen",
+        "dependsOn": [
+          "src-fp-httpapi-codegen",
+          "test-fp-httpapi-codegen"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/httpapi-codegen (fingerprint-driven)"
+      },
+      "typecheck-tsc-latex": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/latex",
+        "dependsOn": [
+          "src-fp-latex"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/latex (fingerprint-driven)"
+      },
+      "typecheck-tsc-legacy": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/legacy",
+        "dependsOn": [
+          "src-fp-legacy",
+          "test-fp-legacy"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/legacy (fingerprint-driven)"
+      },
+      "typecheck-tsc-merman": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/merman",
+        "dependsOn": [
+          "src-fp-merman"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/merman (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "src-fp-plugin",
+          "test-fp-plugin"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-cloudflare-artifacts": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/cloudflare-artifacts",
+        "dependsOn": [
+          "src-fp-plugin-cloudflare-artifacts",
+          "test-fp-plugin-cloudflare-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-cloudflare-artifacts (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-figma": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/figma",
+        "dependsOn": [
+          "src-fp-plugin-figma"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-figma (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-s3-artifacts": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/s3-artifacts",
+        "dependsOn": [
+          "src-fp-plugin-s3-artifacts",
+          "test-fp-plugin-s3-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-s3-artifacts (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-vercel-artifacts": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/vercel-artifacts",
+        "dependsOn": [
+          "src-fp-plugin-vercel-artifacts",
+          "test-fp-plugin-vercel-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-vercel-artifacts (fingerprint-driven)"
+      },
+      "typecheck-tsc-protocol": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "src-fp-protocol",
+          "test-fp-protocol"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/protocol (fingerprint-driven)"
+      },
+      "typecheck-tsc-schema": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "src-fp-schema",
+          "test-fp-schema"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/schema (fingerprint-driven)"
+      },
+      "typecheck-tsc-sdk": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "src-fp-sdk",
+          "test-fp-sdk",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/sdk (fingerprint-driven)"
+      },
+      "typecheck-tsc-server": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "src-fp-server",
+          "test-fp-server",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/server (fingerprint-driven)"
+      },
+      "typecheck-tsc-simulation": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "src-fp-simulation",
+          "test-fp-simulation",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/simulation (fingerprint-driven)"
+      },
+      "typecheck-tsc-site": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/site",
+        "dependsOn": [
+          "src-fp-site",
+          "test-fp-site"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/site (fingerprint-driven)"
+      },
+      "typecheck-tsc-theme": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "src-fp-theme",
+          "test-fp-theme"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/theme (fingerprint-driven)"
+      },
+      "typecheck-tsc-tui": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/tui",
+        "dependsOn": [
+          "src-fp-tui",
+          "test-fp-tui",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/tui (fingerprint-driven)"
+      },
+      "typecheck-tsc-ui": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "src-fp-ui",
+          "test-fp-ui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/ui (fingerprint-driven)"
+      },
+      "typecheck-tsc-update": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/update",
+        "dependsOn": [
+          "src-fp-update",
+          "test-fp-update"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/update (fingerprint-driven)"
+      },
+      "typecheck-tsc-util": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "src-fp-util",
+          "test-fp-util"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/util (fingerprint-driven)"
+      },
+      "build-ai": {
+        "command": "bun run build",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "src-fp-ai"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/ai/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/ai (source fingerprint-driven)"
+      },
+      "build-client": {
+        "command": "bun run build",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "src-fp-client"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/client/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/client (source fingerprint-driven)"
+      },
+      "build-codemode": {
+        "command": "bun run build",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "src-fp-codemode"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/codemode/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/codemode (source fingerprint-driven)"
+      },
+      "build-core": {
+        "command": "bun run build",
+        "cwd": "packages/core",
+        "dependsOn": [
+          "src-fp-core"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/core/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/core (source fingerprint-driven)"
+      },
+      "build-http-recorder": {
+        "command": "bun run build",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "src-fp-http-recorder"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/http-recorder/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/http-recorder (source fingerprint-driven)"
+      },
+      "build-plugin": {
+        "command": "bun run build",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "src-fp-plugin"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/plugin/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/plugin (source fingerprint-driven)"
+      },
+      "build-protocol": {
+        "command": "bun run build",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "src-fp-protocol"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/protocol/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/protocol (source fingerprint-driven)"
+      },
+      "build-schema": {
+        "command": "bun run build",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "src-fp-schema"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/schema/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/schema (source fingerprint-driven)"
+      },
+      "build-sdk": {
+        "command": "bun run build",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "src-fp-sdk"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/sdk/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/sdk (source fingerprint-driven)"
+      },
+      "build-server": {
+        "command": "bun run build",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "src-fp-server"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/server/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/server (source fingerprint-driven)"
+      },
+      "build-simulation": {
+        "command": "bun run build",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "src-fp-simulation"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/simulation/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/simulation (source fingerprint-driven)"
+      },
+      "build-theme": {
+        "command": "bun run build",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "src-fp-theme"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/theme/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/theme (source fingerprint-driven)"
+      },
+      "build-ui": {
+        "command": "bun run build",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "src-fp-ui"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/ui/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/ui (source fingerprint-driven)"
+      },
+      "build-util": {
+        "command": "bun run build",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "src-fp-util"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/util/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/util (source fingerprint-driven)"
+      },
+      "lint": {
+        "command": "bun run lint",
+        "inputs": [],
+        "dependsOn": [
+          "lint-config",
+          "src-fp-ai",
+          "src-fp-cli",
+          "src-fp-cli-rs",
+          "src-fp-client",
+          "src-fp-codemode",
+          "src-fp-core",
+          "src-fp-data",
+          "src-fp-data-app",
+          "src-fp-data-core",
+          "src-fp-data-server",
+          "src-fp-files",
+          "src-fp-http-recorder",
+          "src-fp-httpapi-codegen",
+          "src-fp-latex",
+          "src-fp-legacy",
+          "src-fp-locale",
+          "src-fp-merman",
+          "src-fp-nav-menus",
+          "src-fp-plugin",
+          "src-fp-plugin-cloudflare-artifacts",
+          "src-fp-plugin-figma",
+          "src-fp-plugin-s3-artifacts",
+          "src-fp-plugin-vercel-artifacts",
+          "src-fp-protocol",
+          "src-fp-pty",
+          "src-fp-schema",
+          "src-fp-script",
+          "src-fp-sdk",
+          "src-fp-server",
+          "src-fp-simulation",
+          "src-fp-site",
+          "src-fp-theme",
+          "src-fp-tui",
+          "src-fp-ui",
+          "src-fp-update",
+          "src-fp-util",
+          "src-fp-rune-desktop-perf",
+          "test-fp-ai",
+          "test-fp-cli",
+          "test-fp-client",
+          "test-fp-codemode",
+          "test-fp-core",
+          "test-fp-data-app",
+          "test-fp-http-recorder",
+          "test-fp-httpapi-codegen",
+          "test-fp-legacy",
+          "test-fp-locale",
+          "test-fp-nav-menus",
+          "test-fp-plugin",
+          "test-fp-plugin-cloudflare-artifacts",
+          "test-fp-plugin-s3-artifacts",
+          "test-fp-plugin-vercel-artifacts",
+          "test-fp-protocol",
+          "test-fp-schema",
+          "test-fp-script",
+          "test-fp-sdk",
+          "test-fp-server",
+          "test-fp-simulation",
+          "test-fp-site",
+          "test-fp-theme",
+          "test-fp-tui",
+          "test-fp-ui",
+          "test-fp-update",
+          "test-fp-util"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream lint (all package fingerprints)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "lint",
+          "test-ai",
+          "test-client",
+          "test-codemode",
+          "test-data-app",
+          "test-data-core",
+          "test-data-server",
+          "test-http-recorder",
+          "test-httpapi-codegen",
+          "test-latex",
+          "test-legacy",
+          "test-locale",
+          "test-merman",
+          "test-nav-menus",
+          "test-plugin",
+          "test-plugin-cloudflare-artifacts",
+          "test-plugin-s3-artifacts",
+          "test-plugin-vercel-artifacts",
+          "test-protocol",
+          "test-schema",
+          "test-script",
+          "test-sdk",
+          "test-server",
+          "test-simulation",
+          "test-theme",
+          "test-ui",
+          "test-util",
+          "typecheck-ai",
+          "typecheck-cli",
+          "typecheck-cli-rs",
+          "typecheck-client",
+          "typecheck-codemode",
+          "typecheck-core",
+          "typecheck-data",
+          "typecheck-data-app",
+          "typecheck-data-core",
+          "typecheck-data-server",
+          "typecheck-files",
+          "typecheck-http-recorder",
+          "typecheck-httpapi-codegen",
+          "typecheck-latex",
+          "typecheck-legacy",
+          "typecheck-locale",
+          "typecheck-merman",
+          "typecheck-nav-menus",
+          "typecheck-plugin",
+          "typecheck-plugin-cloudflare-artifacts",
+          "typecheck-plugin-figma",
+          "typecheck-plugin-s3-artifacts",
+          "typecheck-plugin-vercel-artifacts",
+          "typecheck-protocol",
+          "typecheck-schema",
+          "typecheck-sdk",
+          "typecheck-server",
+          "typecheck-simulation",
+          "typecheck-site",
+          "typecheck-theme",
+          "typecheck-tui",
+          "typecheck-ui",
+          "typecheck-update",
+          "typecheck-util"
+        ],
+        "cache": false,
+        "description": "Lint, typecheck and deterministic package tests"
+      },
+      "verify-full": {
+        "command": "true",
+        "dependsOn": [
+          "verify",
+          "typecheck-tsc-ai",
+          "typecheck-tsc-cli",
+          "typecheck-tsc-cli-rs",
+          "typecheck-tsc-client",
+          "typecheck-tsc-codemode",
+          "typecheck-tsc-core",
+          "typecheck-tsc-data",
+          "typecheck-tsc-data-app",
+          "typecheck-tsc-data-core",
+          "typecheck-tsc-data-server",
+          "typecheck-tsc-files",
+          "typecheck-tsc-http-recorder",
+          "typecheck-tsc-httpapi-codegen",
+          "typecheck-tsc-latex",
+          "typecheck-tsc-legacy",
+          "typecheck-tsc-merman",
+          "typecheck-tsc-plugin",
+          "typecheck-tsc-plugin-cloudflare-artifacts",
+          "typecheck-tsc-plugin-figma",
+          "typecheck-tsc-plugin-s3-artifacts",
+          "typecheck-tsc-plugin-vercel-artifacts",
+          "typecheck-tsc-protocol",
+          "typecheck-tsc-schema",
+          "typecheck-tsc-sdk",
+          "typecheck-tsc-server",
+          "typecheck-tsc-simulation",
+          "typecheck-tsc-site",
+          "typecheck-tsc-theme",
+          "typecheck-tsc-tui",
+          "typecheck-tsc-ui",
+          "typecheck-tsc-update",
+          "typecheck-tsc-util",
+          "build-ai",
+          "build-client",
+          "build-codemode",
+          "build-core",
+          "build-http-recorder",
+          "build-plugin",
+          "build-protocol",
+          "build-schema",
+          "build-sdk",
+          "build-server",
+          "build-simulation",
+          "build-theme",
+          "build-ui",
+          "build-util"
+        ],
+        "cache": false,
+        "description": "Full bounded validation including tsc typecheck and library builds"
+      }
+    }
+  }
+}

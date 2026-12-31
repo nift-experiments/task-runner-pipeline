@@ -1,0 +1,2499 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/opencode-faithful",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version",
+          "bun --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node and Bun toolchain fingerprint"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          ".github/actions/setup-bun/**",
+          ".github/workflows/check-test.yml",
+          ".github/workflows/check.yml",
+          ".gitignore",
+          ".npmrc",
+          "bun.lock",
+          "bunfig.toml",
+          "package.json",
+          "patches/**",
+          "script/**",
+          "tsconfig.json"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "root-workspace-deps": {
+        "command": "true",
+        "inputs": [
+          "packages/ai/AGENTS.md",
+          "packages/ai/CHANGELOG.md",
+          "packages/ai/LICENSE",
+          "packages/ai/README.md",
+          "packages/ai/examples/**",
+          "packages/ai/package.json",
+          "packages/ai/script/**",
+          "packages/ai/src/**",
+          "packages/ai/test/**",
+          "packages/ai/tsconfig.build.json",
+          "packages/ai/tsconfig.json",
+          "packages/ai/tsconfig.types.json",
+          "packages/client/README.md",
+          "packages/client/package.json",
+          "packages/client/script/**",
+          "packages/client/src/**",
+          "packages/client/test/**",
+          "packages/client/tsconfig.build.json",
+          "packages/client/tsconfig.json",
+          "packages/http-recorder/LICENSE",
+          "packages/http-recorder/README.md",
+          "packages/http-recorder/package.json",
+          "packages/http-recorder/script/**",
+          "packages/http-recorder/src/**",
+          "packages/http-recorder/test/**",
+          "packages/http-recorder/tsconfig.json",
+          "packages/httpapi-codegen/README.md",
+          "packages/httpapi-codegen/package.json",
+          "packages/httpapi-codegen/src/**",
+          "packages/httpapi-codegen/test/**",
+          "packages/httpapi-codegen/tsconfig.json",
+          "packages/plugin/.gitignore",
+          "packages/plugin/AGENTS.md",
+          "packages/plugin/README.md",
+          "packages/plugin/gui-experimental/**",
+          "packages/plugin/package.json",
+          "packages/plugin/script/**",
+          "packages/plugin/src/**",
+          "packages/plugin/test/**",
+          "packages/plugin/tsconfig.build.json",
+          "packages/plugin/tsconfig.json",
+          "packages/protocol/openapi.json",
+          "packages/protocol/package.json",
+          "packages/protocol/script/**",
+          "packages/protocol/src/**",
+          "packages/protocol/test/**",
+          "packages/protocol/tsconfig.build.json",
+          "packages/protocol/tsconfig.json",
+          "packages/schema/AGENTS.md",
+          "packages/schema/package.json",
+          "packages/schema/script/**",
+          "packages/schema/src/**",
+          "packages/schema/test/**",
+          "packages/schema/tsconfig.build.json",
+          "packages/schema/tsconfig.json",
+          "packages/script/package.json",
+          "packages/script/src/**",
+          "packages/script/test/**",
+          "packages/script/tsconfig.json",
+          "packages/theme/package.json",
+          "packages/theme/script/**",
+          "packages/theme/src/**",
+          "packages/theme/test/**",
+          "packages/theme/tsconfig.build.json",
+          "packages/theme/tsconfig.json",
+          "packages/util/docs/**",
+          "packages/util/package.json",
+          "packages/util/script/**",
+          "packages/util/src/**",
+          "packages/util/test/**",
+          "packages/util/tsconfig.build.json",
+          "packages/util/tsconfig.dist.json",
+          "packages/util/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Turbo implicit workspace-root dependency fingerprint (root closure)"
+      },
+      "transit-ai": {
+        "command": "true",
+        "inputs": [
+          "packages/ai/AGENTS.md",
+          "packages/ai/CHANGELOG.md",
+          "packages/ai/LICENSE",
+          "packages/ai/README.md",
+          "packages/ai/examples/**",
+          "packages/ai/package.json",
+          "packages/ai/script/**",
+          "packages/ai/src/**",
+          "packages/ai/test/**",
+          "packages/ai/tsconfig.build.json",
+          "packages/ai/tsconfig.json",
+          "packages/ai/tsconfig.types.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-http-recorder"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/ai"
+      },
+      "transit-cli": {
+        "command": "true",
+        "inputs": [
+          "packages/cli/AGENTS.md",
+          "packages/cli/Dockerfile",
+          "packages/cli/bin/**",
+          "packages/cli/bunfig.toml",
+          "packages/cli/dev/**",
+          "packages/cli/package.json",
+          "packages/cli/script/**",
+          "packages/cli/src/**",
+          "packages/cli/test/**",
+          "packages/cli/tsconfig.json",
+          "packages/cli/vite.node.config.ts"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-client",
+          "transit-plugin",
+          "transit-protocol",
+          "transit-pty",
+          "transit-schema",
+          "transit-script",
+          "transit-server",
+          "transit-tui",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/cli"
+      },
+      "transit-cli-rs": {
+        "command": "true",
+        "inputs": [
+          "packages/cli-rs/.cargo/**",
+          "packages/cli-rs/.gitignore",
+          "packages/cli-rs/AGENTS.md",
+          "packages/cli-rs/Cargo.lock",
+          "packages/cli-rs/Cargo.toml",
+          "packages/cli-rs/README.md",
+          "packages/cli-rs/assets/**",
+          "packages/cli-rs/clippy.toml",
+          "packages/cli-rs/crates/**",
+          "packages/cli-rs/deny.toml",
+          "packages/cli-rs/deps-allow.txt",
+          "packages/cli-rs/docs/**",
+          "packages/cli-rs/package.json",
+          "packages/cli-rs/parity/**",
+          "packages/cli-rs/rust-toolchain.toml",
+          "packages/cli-rs/rustfmt.toml",
+          "packages/cli-rs/script/**",
+          "packages/cli-rs/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-httpapi-codegen",
+          "transit-plugin",
+          "transit-protocol",
+          "transit-tui"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/cli-rs"
+      },
+      "transit-client": {
+        "command": "true",
+        "inputs": [
+          "packages/client/README.md",
+          "packages/client/package.json",
+          "packages/client/script/**",
+          "packages/client/src/**",
+          "packages/client/test/**",
+          "packages/client/tsconfig.build.json",
+          "packages/client/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-httpapi-codegen",
+          "transit-protocol",
+          "transit-schema"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/client"
+      },
+      "transit-codemode": {
+        "command": "true",
+        "inputs": [
+          "packages/codemode/AGENTS.md",
+          "packages/codemode/README.md",
+          "packages/codemode/package.json",
+          "packages/codemode/script/**",
+          "packages/codemode/src/**",
+          "packages/codemode/test/**",
+          "packages/codemode/tsconfig.build.json",
+          "packages/codemode/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/codemode"
+      },
+      "transit-core": {
+        "command": "true",
+        "inputs": [
+          "packages/core/AGENTS.md",
+          "packages/core/README.md",
+          "packages/core/bunfig.toml",
+          "packages/core/drizzle.config.ts",
+          "packages/core/models/**",
+          "packages/core/package.json",
+          "packages/core/perf/**",
+          "packages/core/schema.json",
+          "packages/core/script/**",
+          "packages/core/src/**",
+          "packages/core/test/**",
+          "packages/core/tsconfig.build.json",
+          "packages/core/tsconfig.json",
+          "packages/core/tsconfig.tests.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-ai",
+          "transit-codemode",
+          "transit-http-recorder",
+          "transit-plugin",
+          "transit-pty",
+          "transit-schema",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/core"
+      },
+      "transit-data": {
+        "command": "true",
+        "inputs": [
+          "services/data/.gitignore",
+          "services/data/README.md",
+          "services/data/cloudflare.config.ts",
+          "services/data/og.config.ts",
+          "services/data/package.json",
+          "services/data/script/**",
+          "services/data/stage.ts",
+          "services/data/sync.config.ts",
+          "services/data/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-data-app",
+          "transit-data-server"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/data"
+      },
+      "transit-data-app": {
+        "command": "true",
+        "inputs": [
+          "packages/data/app/.gitignore",
+          "packages/data/app/app.config.ts",
+          "packages/data/app/bunfig.toml",
+          "packages/data/app/package.json",
+          "packages/data/app/public/**",
+          "packages/data/app/script/**",
+          "packages/data/app/src/**",
+          "packages/data/app/test/**",
+          "packages/data/app/tsconfig.json",
+          "packages/data/app/vite.config.ts"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-data-core",
+          "transit-locale",
+          "transit-nav-menus",
+          "transit-ui"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/data-app"
+      },
+      "transit-data-core": {
+        "command": "true",
+        "inputs": [
+          "packages/data/core/drizzle.config.ts",
+          "packages/data/core/migrations/**",
+          "packages/data/core/package.json",
+          "packages/data/core/src/**",
+          "packages/data/core/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/data-core"
+      },
+      "transit-data-server": {
+        "command": "true",
+        "inputs": [
+          "packages/data/server/package.json",
+          "packages/data/server/src/**",
+          "packages/data/server/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-data-core"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/data-server"
+      },
+      "transit-files": {
+        "command": "true",
+        "inputs": [
+          "services/files/.gitignore",
+          "services/files/README.md",
+          "services/files/package.json",
+          "services/files/src/**",
+          "services/files/tsconfig.json",
+          "services/files/wrangler.jsonc"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/files"
+      },
+      "transit-http-recorder": {
+        "command": "true",
+        "inputs": [
+          "packages/http-recorder/LICENSE",
+          "packages/http-recorder/README.md",
+          "packages/http-recorder/package.json",
+          "packages/http-recorder/script/**",
+          "packages/http-recorder/src/**",
+          "packages/http-recorder/test/**",
+          "packages/http-recorder/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/http-recorder"
+      },
+      "transit-httpapi-codegen": {
+        "command": "true",
+        "inputs": [
+          "packages/httpapi-codegen/README.md",
+          "packages/httpapi-codegen/package.json",
+          "packages/httpapi-codegen/src/**",
+          "packages/httpapi-codegen/test/**",
+          "packages/httpapi-codegen/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/httpapi-codegen"
+      },
+      "transit-latex": {
+        "command": "true",
+        "inputs": [
+          "packages/latex/package.json",
+          "packages/latex/src/**",
+          "packages/latex/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-plugin"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/latex"
+      },
+      "transit-legacy": {
+        "command": "true",
+        "inputs": [
+          "services/legacy/.gitignore",
+          "services/legacy/README.md",
+          "services/legacy/cloudflare.config.ts",
+          "services/legacy/package.json",
+          "services/legacy/src/**",
+          "services/legacy/test/**",
+          "services/legacy/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/legacy"
+      },
+      "transit-locale": {
+        "command": "true",
+        "inputs": [
+          "packages/locale/bunfig.toml",
+          "packages/locale/package.json",
+          "packages/locale/src/**",
+          "packages/locale/test/**",
+          "packages/locale/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/locale"
+      },
+      "transit-merman": {
+        "command": "true",
+        "inputs": [
+          "packages/merman/package.json",
+          "packages/merman/script/**",
+          "packages/merman/src/**",
+          "packages/merman/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-plugin"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/merman"
+      },
+      "transit-nav-menus": {
+        "command": "true",
+        "inputs": [
+          "packages/nav-menus/bunfig.toml",
+          "packages/nav-menus/package.json",
+          "packages/nav-menus/script/**",
+          "packages/nav-menus/src/**",
+          "packages/nav-menus/test/**",
+          "packages/nav-menus/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/nav-menus"
+      },
+      "transit-plugin": {
+        "command": "true",
+        "inputs": [
+          "packages/plugin/.gitignore",
+          "packages/plugin/AGENTS.md",
+          "packages/plugin/README.md",
+          "packages/plugin/gui-experimental/**",
+          "packages/plugin/package.json",
+          "packages/plugin/script/**",
+          "packages/plugin/src/**",
+          "packages/plugin/test/**",
+          "packages/plugin/tsconfig.build.json",
+          "packages/plugin/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-ai",
+          "transit-client",
+          "transit-protocol",
+          "transit-schema",
+          "transit-theme",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/plugin"
+      },
+      "transit-plugin-cloudflare-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/cloudflare-artifacts/README.md",
+          "packages/plugins/cloudflare-artifacts/bunfig.toml",
+          "packages/plugins/cloudflare-artifacts/index.ts",
+          "packages/plugins/cloudflare-artifacts/package.json",
+          "packages/plugins/cloudflare-artifacts/test/**",
+          "packages/plugins/cloudflare-artifacts/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-core",
+          "transit-plugin"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/plugin-cloudflare-artifacts"
+      },
+      "transit-plugin-figma": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/figma/README.md",
+          "packages/plugins/figma/index.ts",
+          "packages/plugins/figma/package.json",
+          "packages/plugins/figma/script/**",
+          "packages/plugins/figma/skills/**",
+          "packages/plugins/figma/skills-source.json",
+          "packages/plugins/figma/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-plugin"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/plugin-figma"
+      },
+      "transit-plugin-s3-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/s3-artifacts/README.md",
+          "packages/plugins/s3-artifacts/bunfig.toml",
+          "packages/plugins/s3-artifacts/index.ts",
+          "packages/plugins/s3-artifacts/package.json",
+          "packages/plugins/s3-artifacts/test/**",
+          "packages/plugins/s3-artifacts/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-core",
+          "transit-plugin"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/plugin-s3-artifacts"
+      },
+      "transit-plugin-vercel-artifacts": {
+        "command": "true",
+        "inputs": [
+          "packages/plugins/vercel-artifacts/README.md",
+          "packages/plugins/vercel-artifacts/bunfig.toml",
+          "packages/plugins/vercel-artifacts/index.ts",
+          "packages/plugins/vercel-artifacts/package.json",
+          "packages/plugins/vercel-artifacts/test/**",
+          "packages/plugins/vercel-artifacts/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-core",
+          "transit-plugin"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/plugin-vercel-artifacts"
+      },
+      "transit-protocol": {
+        "command": "true",
+        "inputs": [
+          "packages/protocol/openapi.json",
+          "packages/protocol/package.json",
+          "packages/protocol/script/**",
+          "packages/protocol/src/**",
+          "packages/protocol/test/**",
+          "packages/protocol/tsconfig.build.json",
+          "packages/protocol/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-schema"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/protocol"
+      },
+      "transit-pty": {
+        "command": "true",
+        "inputs": [
+          "packages/process-daemon/npm/bin/**",
+          "packages/process-daemon/npm/index.d.ts",
+          "packages/process-daemon/npm/index.js",
+          "packages/process-daemon/npm/package.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/pty"
+      },
+      "transit-schema": {
+        "command": "true",
+        "inputs": [
+          "packages/schema/AGENTS.md",
+          "packages/schema/package.json",
+          "packages/schema/script/**",
+          "packages/schema/src/**",
+          "packages/schema/test/**",
+          "packages/schema/tsconfig.build.json",
+          "packages/schema/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/schema"
+      },
+      "transit-script": {
+        "command": "true",
+        "inputs": [
+          "packages/script/package.json",
+          "packages/script/src/**",
+          "packages/script/test/**",
+          "packages/script/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/script"
+      },
+      "transit-sdk": {
+        "command": "true",
+        "inputs": [
+          "packages/sdk/README.md",
+          "packages/sdk/package.json",
+          "packages/sdk/script/**",
+          "packages/sdk/src/**",
+          "packages/sdk/test/**",
+          "packages/sdk/tsconfig.build.json",
+          "packages/sdk/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-ai",
+          "transit-client",
+          "transit-core",
+          "transit-httpapi-codegen",
+          "transit-plugin",
+          "transit-protocol",
+          "transit-schema",
+          "transit-server",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/sdk"
+      },
+      "transit-server": {
+        "command": "true",
+        "inputs": [
+          "packages/server/package.json",
+          "packages/server/script/**",
+          "packages/server/src/**",
+          "packages/server/test/**",
+          "packages/server/tsconfig.build.json",
+          "packages/server/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-client",
+          "transit-core",
+          "transit-plugin",
+          "transit-protocol",
+          "transit-pty",
+          "transit-schema",
+          "transit-simulation",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/server"
+      },
+      "transit-simulation": {
+        "command": "true",
+        "inputs": [
+          "packages/simulation/package.json",
+          "packages/simulation/script/**",
+          "packages/simulation/src/**",
+          "packages/simulation/test/**",
+          "packages/simulation/tsconfig.build.json",
+          "packages/simulation/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-ai",
+          "transit-core",
+          "transit-plugin",
+          "transit-protocol",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/simulation"
+      },
+      "transit-site": {
+        "command": "true",
+        "inputs": [
+          "services/site/.gitignore",
+          "services/site/AGENTS.md",
+          "services/site/DESIGN.md",
+          "services/site/MEDIA.md",
+          "services/site/README.md",
+          "services/site/cloudflare.config.ts",
+          "services/site/media-manifest.txt",
+          "services/site/package.json",
+          "services/site/perf/**",
+          "services/site/public/**",
+          "services/site/script/**",
+          "services/site/src/**",
+          "services/site/strobe.json",
+          "services/site/test/**",
+          "services/site/textjs/**",
+          "services/site/tsconfig.json",
+          "services/site/vite.config.ts"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-locale",
+          "transit-nav-menus",
+          "transit-ui"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/site"
+      },
+      "transit-theme": {
+        "command": "true",
+        "inputs": [
+          "packages/theme/package.json",
+          "packages/theme/script/**",
+          "packages/theme/src/**",
+          "packages/theme/test/**",
+          "packages/theme/tsconfig.build.json",
+          "packages/theme/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/theme"
+      },
+      "transit-tui": {
+        "command": "true",
+        "inputs": [
+          "packages/tui/AGENTS.md",
+          "packages/tui/bunfig.toml",
+          "packages/tui/package.json",
+          "packages/tui/perf/**",
+          "packages/tui/src/**",
+          "packages/tui/test/**",
+          "packages/tui/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-client",
+          "transit-core",
+          "transit-latex",
+          "transit-merman",
+          "transit-plugin",
+          "transit-schema",
+          "transit-simulation",
+          "transit-theme",
+          "transit-ui",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/tui"
+      },
+      "transit-ui": {
+        "command": "true",
+        "inputs": [
+          "packages/ui/.gitignore",
+          "packages/ui/AGENTS.md",
+          "packages/ui/LICENSE",
+          "packages/ui/bunfig.toml",
+          "packages/ui/package.json",
+          "packages/ui/perf/**",
+          "packages/ui/script/**",
+          "packages/ui/src/**",
+          "packages/ui/test/**",
+          "packages/ui/tsconfig.build.json",
+          "packages/ui/tsconfig.json",
+          "packages/ui/vite.config.ts"
+        ],
+        "dependsOn": [
+          "root-workspace-deps",
+          "transit-util"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/ui"
+      },
+      "transit-update": {
+        "command": "true",
+        "inputs": [
+          "services/update/README.md",
+          "services/update/migrations/**",
+          "services/update/package.json",
+          "services/update/src/**",
+          "services/update/test/**",
+          "services/update/tsconfig.json",
+          "services/update/wrangler.jsonc"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/update"
+      },
+      "transit-util": {
+        "command": "true",
+        "inputs": [
+          "packages/util/docs/**",
+          "packages/util/package.json",
+          "packages/util/script/**",
+          "packages/util/src/**",
+          "packages/util/test/**",
+          "packages/util/tsconfig.build.json",
+          "packages/util/tsconfig.dist.json",
+          "packages/util/tsconfig.json"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for @opencode/util"
+      },
+      "transit-rune-desktop-perf": {
+        "command": "true",
+        "inputs": [
+          "packages/desktop/perf/README.md",
+          "packages/desktop/perf/binary-size.bench.ts",
+          "packages/desktop/perf/bun.lock",
+          "packages/desktop/perf/busy-fixture.ts",
+          "packages/desktop/perf/content.bench.ts",
+          "packages/desktop/perf/desktop-profile.ts",
+          "packages/desktop/perf/helpers/**",
+          "packages/desktop/perf/interactions-headless.bench.ts",
+          "packages/desktop/perf/interactions.bench.ts",
+          "packages/desktop/perf/launch-spans.ts",
+          "packages/desktop/perf/launch.bench.ts",
+          "packages/desktop/perf/linux-launch.ts",
+          "packages/desktop/perf/linux-pages.ts",
+          "packages/desktop/perf/macos-open.ts",
+          "packages/desktop/perf/mock-server.ts",
+          "packages/desktop/perf/package.json",
+          "packages/desktop/perf/pre-release.ts",
+          "packages/desktop/perf/streaming.bench.ts",
+          "packages/desktop/perf/tab-switch-after.jsonl",
+          "packages/desktop/perf/tab-switch-before.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-after.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-before.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-merged.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-stress-after.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees-stress-before.jsonl",
+          "packages/desktop/perf/tab-switch-worktrees.md",
+          "packages/desktop/perf/tab-switch.md",
+          "packages/desktop/perf/tab-switch.mjs",
+          "packages/desktop/perf/update-restart.bench.ts"
+        ],
+        "dependsOn": [
+          "root-workspace-deps"
+        ],
+        "cache": true,
+        "description": "Workspace dependency fingerprint for rune-desktop-perf"
+      },
+      "test-ai": {
+        "command": "bun run test",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "transit-ai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/ai (fingerprint-driven)"
+      },
+      "test-client": {
+        "command": "bun run test",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "transit-client"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/client (fingerprint-driven)"
+      },
+      "test-codemode": {
+        "command": "bun run test",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "transit-codemode"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/codemode (fingerprint-driven)"
+      },
+      "test-data-app": {
+        "command": "bun run test",
+        "cwd": "packages/data/app",
+        "dependsOn": [
+          "transit-data-app"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/data-app (fingerprint-driven)"
+      },
+      "test-data-core": {
+        "command": "bun run test",
+        "cwd": "packages/data/core",
+        "dependsOn": [
+          "transit-data-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/data-core (fingerprint-driven)"
+      },
+      "test-data-server": {
+        "command": "bun run test",
+        "cwd": "packages/data/server",
+        "dependsOn": [
+          "transit-data-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/data-server (fingerprint-driven)"
+      },
+      "test-http-recorder": {
+        "command": "bun run test",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "transit-http-recorder"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/http-recorder (fingerprint-driven)"
+      },
+      "test-httpapi-codegen": {
+        "command": "bun run test",
+        "cwd": "packages/httpapi-codegen",
+        "dependsOn": [
+          "transit-httpapi-codegen"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/httpapi-codegen (fingerprint-driven)"
+      },
+      "test-latex": {
+        "command": "bun run test",
+        "cwd": "packages/latex",
+        "dependsOn": [
+          "transit-latex"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/latex (fingerprint-driven)"
+      },
+      "test-legacy": {
+        "command": "bun run test",
+        "cwd": "services/legacy",
+        "dependsOn": [
+          "transit-legacy"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/legacy (fingerprint-driven)"
+      },
+      "test-locale": {
+        "command": "bun run test",
+        "cwd": "packages/locale",
+        "dependsOn": [
+          "transit-locale"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/locale (fingerprint-driven)"
+      },
+      "test-merman": {
+        "command": "bun run test",
+        "cwd": "packages/merman",
+        "dependsOn": [
+          "transit-merman"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/merman (fingerprint-driven)"
+      },
+      "test-nav-menus": {
+        "command": "bun run test",
+        "cwd": "packages/nav-menus",
+        "dependsOn": [
+          "transit-nav-menus"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/nav-menus (fingerprint-driven)"
+      },
+      "test-plugin": {
+        "command": "bun run test",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "transit-plugin"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin (fingerprint-driven)"
+      },
+      "test-plugin-cloudflare-artifacts": {
+        "command": "bun run test",
+        "cwd": "packages/plugins/cloudflare-artifacts",
+        "dependsOn": [
+          "transit-plugin-cloudflare-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin-cloudflare-artifacts (fingerprint-driven)"
+      },
+      "test-plugin-s3-artifacts": {
+        "command": "bun run test",
+        "cwd": "packages/plugins/s3-artifacts",
+        "dependsOn": [
+          "transit-plugin-s3-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin-s3-artifacts (fingerprint-driven)"
+      },
+      "test-plugin-vercel-artifacts": {
+        "command": "bun run test",
+        "cwd": "packages/plugins/vercel-artifacts",
+        "dependsOn": [
+          "transit-plugin-vercel-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/plugin-vercel-artifacts (fingerprint-driven)"
+      },
+      "test-protocol": {
+        "command": "bun run test",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "transit-protocol"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/protocol (fingerprint-driven)"
+      },
+      "test-schema": {
+        "command": "bun run test",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "transit-schema"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/schema (fingerprint-driven)"
+      },
+      "test-script": {
+        "command": "bun run test",
+        "cwd": "packages/script",
+        "dependsOn": [
+          "transit-script"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/script (fingerprint-driven)"
+      },
+      "test-sdk": {
+        "command": "bun run test",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "transit-sdk"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/sdk (fingerprint-driven)"
+      },
+      "test-server": {
+        "command": "bun run test",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "transit-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/server (fingerprint-driven)"
+      },
+      "test-simulation": {
+        "command": "bun run test",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "transit-simulation"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/simulation (fingerprint-driven)"
+      },
+      "test-theme": {
+        "command": "bun run test",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "transit-theme"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/theme (fingerprint-driven)"
+      },
+      "test-ui": {
+        "command": "bun run test",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "transit-ui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/ui (fingerprint-driven)"
+      },
+      "test-util": {
+        "command": "bun run test",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "transit-util"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "OPENCODE_DISABLE_SHARE"
+        ],
+        "description": "Run upstream package tests for @opencode/util (fingerprint-driven)"
+      },
+      "typecheck-ai": {
+        "command": "bun run typecheck",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "transit-ai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/ai (fingerprint-driven)"
+      },
+      "typecheck-cli": {
+        "command": "bun run typecheck",
+        "cwd": "packages/cli",
+        "dependsOn": [
+          "transit-cli"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/cli (fingerprint-driven)"
+      },
+      "typecheck-cli-rs": {
+        "command": "bun run typecheck",
+        "cwd": "packages/cli-rs",
+        "dependsOn": [
+          "transit-cli-rs"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/cli-rs (fingerprint-driven)"
+      },
+      "typecheck-client": {
+        "command": "bun run typecheck",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "transit-client"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/client (fingerprint-driven)"
+      },
+      "typecheck-codemode": {
+        "command": "bun run typecheck",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "transit-codemode"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/codemode (fingerprint-driven)"
+      },
+      "typecheck-core": {
+        "command": "bun run typecheck",
+        "cwd": "packages/core",
+        "dependsOn": [
+          "transit-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/core (fingerprint-driven)"
+      },
+      "typecheck-data": {
+        "command": "bun run typecheck",
+        "cwd": "services/data",
+        "dependsOn": [
+          "transit-data"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data (fingerprint-driven)"
+      },
+      "typecheck-data-app": {
+        "command": "bun run typecheck",
+        "cwd": "packages/data/app",
+        "dependsOn": [
+          "transit-data-app"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data-app (fingerprint-driven)"
+      },
+      "typecheck-data-core": {
+        "command": "bun run typecheck",
+        "cwd": "packages/data/core",
+        "dependsOn": [
+          "transit-data-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data-core (fingerprint-driven)"
+      },
+      "typecheck-data-server": {
+        "command": "bun run typecheck",
+        "cwd": "packages/data/server",
+        "dependsOn": [
+          "transit-data-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/data-server (fingerprint-driven)"
+      },
+      "typecheck-files": {
+        "command": "bun run typecheck",
+        "cwd": "services/files",
+        "dependsOn": [
+          "transit-files"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/files (fingerprint-driven)"
+      },
+      "typecheck-http-recorder": {
+        "command": "bun run typecheck",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "transit-http-recorder"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/http-recorder (fingerprint-driven)"
+      },
+      "typecheck-httpapi-codegen": {
+        "command": "bun run typecheck",
+        "cwd": "packages/httpapi-codegen",
+        "dependsOn": [
+          "transit-httpapi-codegen"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/httpapi-codegen (fingerprint-driven)"
+      },
+      "typecheck-latex": {
+        "command": "bun run typecheck",
+        "cwd": "packages/latex",
+        "dependsOn": [
+          "transit-latex"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/latex (fingerprint-driven)"
+      },
+      "typecheck-legacy": {
+        "command": "bun run typecheck",
+        "cwd": "services/legacy",
+        "dependsOn": [
+          "transit-legacy"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/legacy (fingerprint-driven)"
+      },
+      "typecheck-locale": {
+        "command": "bun run typecheck",
+        "cwd": "packages/locale",
+        "dependsOn": [
+          "transit-locale"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/locale (fingerprint-driven)"
+      },
+      "typecheck-merman": {
+        "command": "bun run typecheck",
+        "cwd": "packages/merman",
+        "dependsOn": [
+          "transit-merman"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/merman (fingerprint-driven)"
+      },
+      "typecheck-nav-menus": {
+        "command": "bun run typecheck",
+        "cwd": "packages/nav-menus",
+        "dependsOn": [
+          "transit-nav-menus"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/nav-menus (fingerprint-driven)"
+      },
+      "typecheck-plugin": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "transit-plugin"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin (fingerprint-driven)"
+      },
+      "typecheck-plugin-cloudflare-artifacts": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/cloudflare-artifacts",
+        "dependsOn": [
+          "transit-plugin-cloudflare-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-cloudflare-artifacts (fingerprint-driven)"
+      },
+      "typecheck-plugin-figma": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/figma",
+        "dependsOn": [
+          "transit-plugin-figma"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-figma (fingerprint-driven)"
+      },
+      "typecheck-plugin-s3-artifacts": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/s3-artifacts",
+        "dependsOn": [
+          "transit-plugin-s3-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-s3-artifacts (fingerprint-driven)"
+      },
+      "typecheck-plugin-vercel-artifacts": {
+        "command": "bun run typecheck",
+        "cwd": "packages/plugins/vercel-artifacts",
+        "dependsOn": [
+          "transit-plugin-vercel-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/plugin-vercel-artifacts (fingerprint-driven)"
+      },
+      "typecheck-protocol": {
+        "command": "bun run typecheck",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "transit-protocol"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/protocol (fingerprint-driven)"
+      },
+      "typecheck-schema": {
+        "command": "bun run typecheck",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "transit-schema"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/schema (fingerprint-driven)"
+      },
+      "typecheck-sdk": {
+        "command": "bun run typecheck",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "transit-sdk"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/sdk (fingerprint-driven)"
+      },
+      "typecheck-server": {
+        "command": "bun run typecheck",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "transit-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/server (fingerprint-driven)"
+      },
+      "typecheck-simulation": {
+        "command": "bun run typecheck",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "transit-simulation"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/simulation (fingerprint-driven)"
+      },
+      "typecheck-site": {
+        "command": "bun run typecheck",
+        "cwd": "services/site",
+        "dependsOn": [
+          "transit-site"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/site (fingerprint-driven)"
+      },
+      "typecheck-theme": {
+        "command": "bun run typecheck",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "transit-theme"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/theme (fingerprint-driven)"
+      },
+      "typecheck-tui": {
+        "command": "bun run typecheck",
+        "cwd": "packages/tui",
+        "dependsOn": [
+          "transit-tui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/tui (fingerprint-driven)"
+      },
+      "typecheck-ui": {
+        "command": "bun run typecheck",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "transit-ui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/ui (fingerprint-driven)"
+      },
+      "typecheck-update": {
+        "command": "bun run typecheck",
+        "cwd": "services/update",
+        "dependsOn": [
+          "transit-update"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/update (fingerprint-driven)"
+      },
+      "typecheck-util": {
+        "command": "bun run typecheck",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "transit-util"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream bun typecheck for @opencode/util (fingerprint-driven)"
+      },
+      "typecheck-tsc-ai": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "transit-ai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/ai (fingerprint-driven)"
+      },
+      "typecheck-tsc-cli": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/cli",
+        "dependsOn": [
+          "transit-cli",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/cli (fingerprint-driven)"
+      },
+      "typecheck-tsc-cli-rs": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/cli-rs",
+        "dependsOn": [
+          "transit-cli-rs"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/cli-rs (fingerprint-driven)"
+      },
+      "typecheck-tsc-client": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "transit-client"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/client (fingerprint-driven)"
+      },
+      "typecheck-tsc-codemode": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "transit-codemode"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/codemode (fingerprint-driven)"
+      },
+      "typecheck-tsc-core": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/core",
+        "dependsOn": [
+          "transit-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/core (fingerprint-driven)"
+      },
+      "typecheck-tsc-data": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/data",
+        "dependsOn": [
+          "transit-data"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data (fingerprint-driven)"
+      },
+      "typecheck-tsc-data-app": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/data/app",
+        "dependsOn": [
+          "transit-data-app"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data-app (fingerprint-driven)"
+      },
+      "typecheck-tsc-data-core": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/data/core",
+        "dependsOn": [
+          "transit-data-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data-core (fingerprint-driven)"
+      },
+      "typecheck-tsc-data-server": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/data/server",
+        "dependsOn": [
+          "transit-data-server"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/data-server (fingerprint-driven)"
+      },
+      "typecheck-tsc-files": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/files",
+        "dependsOn": [
+          "transit-files"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/files (fingerprint-driven)"
+      },
+      "typecheck-tsc-http-recorder": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "transit-http-recorder"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/http-recorder (fingerprint-driven)"
+      },
+      "typecheck-tsc-httpapi-codegen": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/httpapi-codegen",
+        "dependsOn": [
+          "transit-httpapi-codegen"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/httpapi-codegen (fingerprint-driven)"
+      },
+      "typecheck-tsc-latex": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/latex",
+        "dependsOn": [
+          "transit-latex"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/latex (fingerprint-driven)"
+      },
+      "typecheck-tsc-legacy": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/legacy",
+        "dependsOn": [
+          "transit-legacy"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/legacy (fingerprint-driven)"
+      },
+      "typecheck-tsc-merman": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/merman",
+        "dependsOn": [
+          "transit-merman"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/merman (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "transit-plugin"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-cloudflare-artifacts": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/cloudflare-artifacts",
+        "dependsOn": [
+          "transit-plugin-cloudflare-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-cloudflare-artifacts (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-figma": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/figma",
+        "dependsOn": [
+          "transit-plugin-figma"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-figma (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-s3-artifacts": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/s3-artifacts",
+        "dependsOn": [
+          "transit-plugin-s3-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-s3-artifacts (fingerprint-driven)"
+      },
+      "typecheck-tsc-plugin-vercel-artifacts": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/plugins/vercel-artifacts",
+        "dependsOn": [
+          "transit-plugin-vercel-artifacts"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/plugin-vercel-artifacts (fingerprint-driven)"
+      },
+      "typecheck-tsc-protocol": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "transit-protocol"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/protocol (fingerprint-driven)"
+      },
+      "typecheck-tsc-schema": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "transit-schema"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/schema (fingerprint-driven)"
+      },
+      "typecheck-tsc-sdk": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "transit-sdk",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/sdk (fingerprint-driven)"
+      },
+      "typecheck-tsc-server": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "transit-server",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/server (fingerprint-driven)"
+      },
+      "typecheck-tsc-simulation": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "transit-simulation",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/simulation (fingerprint-driven)"
+      },
+      "typecheck-tsc-site": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/site",
+        "dependsOn": [
+          "transit-site"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/site (fingerprint-driven)"
+      },
+      "typecheck-tsc-theme": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "transit-theme"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/theme (fingerprint-driven)"
+      },
+      "typecheck-tsc-tui": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/tui",
+        "dependsOn": [
+          "transit-tui",
+          "typecheck-tsc-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/tui (fingerprint-driven)"
+      },
+      "typecheck-tsc-ui": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "transit-ui"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/ui (fingerprint-driven)"
+      },
+      "typecheck-tsc-update": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "services/update",
+        "dependsOn": [
+          "transit-update"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/update (fingerprint-driven)"
+      },
+      "typecheck-tsc-util": {
+        "command": "bun run typecheck:tsc",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "transit-util"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run official TypeScript compiler typecheck for @opencode/util (fingerprint-driven)"
+      },
+      "build-ai": {
+        "command": "bun run build",
+        "cwd": "packages/ai",
+        "dependsOn": [
+          "transit-ai"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/ai/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/ai (fingerprint-driven)"
+      },
+      "build-client": {
+        "command": "bun run build",
+        "cwd": "packages/client",
+        "dependsOn": [
+          "transit-client"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/client/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/client (fingerprint-driven)"
+      },
+      "build-codemode": {
+        "command": "bun run build",
+        "cwd": "packages/codemode",
+        "dependsOn": [
+          "transit-codemode"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/codemode/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/codemode (fingerprint-driven)"
+      },
+      "build-core": {
+        "command": "bun run build",
+        "cwd": "packages/core",
+        "dependsOn": [
+          "transit-core"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/core/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/core (fingerprint-driven)"
+      },
+      "build-http-recorder": {
+        "command": "bun run build",
+        "cwd": "packages/http-recorder",
+        "dependsOn": [
+          "transit-http-recorder"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/http-recorder/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/http-recorder (fingerprint-driven)"
+      },
+      "build-plugin": {
+        "command": "bun run build",
+        "cwd": "packages/plugin",
+        "dependsOn": [
+          "transit-plugin"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/plugin/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/plugin (fingerprint-driven)"
+      },
+      "build-protocol": {
+        "command": "bun run build",
+        "cwd": "packages/protocol",
+        "dependsOn": [
+          "transit-protocol"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/protocol/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/protocol (fingerprint-driven)"
+      },
+      "build-schema": {
+        "command": "bun run build",
+        "cwd": "packages/schema",
+        "dependsOn": [
+          "transit-schema"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/schema/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/schema (fingerprint-driven)"
+      },
+      "build-sdk": {
+        "command": "bun run build",
+        "cwd": "packages/sdk",
+        "dependsOn": [
+          "transit-sdk"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/sdk/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/sdk (fingerprint-driven)"
+      },
+      "build-server": {
+        "command": "bun run build",
+        "cwd": "packages/server",
+        "dependsOn": [
+          "transit-server"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/server/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/server (fingerprint-driven)"
+      },
+      "build-simulation": {
+        "command": "bun run build",
+        "cwd": "packages/simulation",
+        "dependsOn": [
+          "transit-simulation"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/simulation/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/simulation (fingerprint-driven)"
+      },
+      "build-theme": {
+        "command": "bun run build",
+        "cwd": "packages/theme",
+        "dependsOn": [
+          "transit-theme"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/theme/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/theme (fingerprint-driven)"
+      },
+      "build-ui": {
+        "command": "bun run build",
+        "cwd": "packages/ui",
+        "dependsOn": [
+          "transit-ui"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/ui/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/ui (fingerprint-driven)"
+      },
+      "build-util": {
+        "command": "bun run build",
+        "cwd": "packages/util",
+        "dependsOn": [
+          "transit-util"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/util/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build @opencode/util (fingerprint-driven)"
+      },
+      "lint": {
+        "command": "bun run lint",
+        "inputs": [],
+        "dependsOn": [
+          "workspace-config",
+          "transit-ai",
+          "transit-cli",
+          "transit-cli-rs",
+          "transit-client",
+          "transit-codemode",
+          "transit-core",
+          "transit-data",
+          "transit-data-app",
+          "transit-data-core",
+          "transit-data-server",
+          "transit-files",
+          "transit-http-recorder",
+          "transit-httpapi-codegen",
+          "transit-latex",
+          "transit-legacy",
+          "transit-locale",
+          "transit-merman",
+          "transit-nav-menus",
+          "transit-plugin",
+          "transit-plugin-cloudflare-artifacts",
+          "transit-plugin-figma",
+          "transit-plugin-s3-artifacts",
+          "transit-plugin-vercel-artifacts",
+          "transit-protocol",
+          "transit-pty",
+          "transit-schema",
+          "transit-script",
+          "transit-sdk",
+          "transit-server",
+          "transit-simulation",
+          "transit-site",
+          "transit-theme",
+          "transit-tui",
+          "transit-ui",
+          "transit-update",
+          "transit-util",
+          "transit-rune-desktop-perf"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run upstream lint (all package fingerprints)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "lint",
+          "test-ai",
+          "test-client",
+          "test-codemode",
+          "test-data-app",
+          "test-data-core",
+          "test-data-server",
+          "test-http-recorder",
+          "test-httpapi-codegen",
+          "test-latex",
+          "test-legacy",
+          "test-locale",
+          "test-merman",
+          "test-nav-menus",
+          "test-plugin",
+          "test-plugin-cloudflare-artifacts",
+          "test-plugin-s3-artifacts",
+          "test-plugin-vercel-artifacts",
+          "test-protocol",
+          "test-schema",
+          "test-script",
+          "test-sdk",
+          "test-server",
+          "test-simulation",
+          "test-theme",
+          "test-ui",
+          "test-util",
+          "typecheck-ai",
+          "typecheck-cli",
+          "typecheck-cli-rs",
+          "typecheck-client",
+          "typecheck-codemode",
+          "typecheck-core",
+          "typecheck-data",
+          "typecheck-data-app",
+          "typecheck-data-core",
+          "typecheck-data-server",
+          "typecheck-files",
+          "typecheck-http-recorder",
+          "typecheck-httpapi-codegen",
+          "typecheck-latex",
+          "typecheck-legacy",
+          "typecheck-locale",
+          "typecheck-merman",
+          "typecheck-nav-menus",
+          "typecheck-plugin",
+          "typecheck-plugin-cloudflare-artifacts",
+          "typecheck-plugin-figma",
+          "typecheck-plugin-s3-artifacts",
+          "typecheck-plugin-vercel-artifacts",
+          "typecheck-protocol",
+          "typecheck-schema",
+          "typecheck-sdk",
+          "typecheck-server",
+          "typecheck-simulation",
+          "typecheck-site",
+          "typecheck-theme",
+          "typecheck-tui",
+          "typecheck-ui",
+          "typecheck-update",
+          "typecheck-util"
+        ],
+        "cache": false,
+        "description": "Lint, typecheck and deterministic package tests"
+      },
+      "verify-full": {
+        "command": "true",
+        "dependsOn": [
+          "verify",
+          "typecheck-tsc-ai",
+          "typecheck-tsc-cli",
+          "typecheck-tsc-cli-rs",
+          "typecheck-tsc-client",
+          "typecheck-tsc-codemode",
+          "typecheck-tsc-core",
+          "typecheck-tsc-data",
+          "typecheck-tsc-data-app",
+          "typecheck-tsc-data-core",
+          "typecheck-tsc-data-server",
+          "typecheck-tsc-files",
+          "typecheck-tsc-http-recorder",
+          "typecheck-tsc-httpapi-codegen",
+          "typecheck-tsc-latex",
+          "typecheck-tsc-legacy",
+          "typecheck-tsc-merman",
+          "typecheck-tsc-plugin",
+          "typecheck-tsc-plugin-cloudflare-artifacts",
+          "typecheck-tsc-plugin-figma",
+          "typecheck-tsc-plugin-s3-artifacts",
+          "typecheck-tsc-plugin-vercel-artifacts",
+          "typecheck-tsc-protocol",
+          "typecheck-tsc-schema",
+          "typecheck-tsc-sdk",
+          "typecheck-tsc-server",
+          "typecheck-tsc-simulation",
+          "typecheck-tsc-site",
+          "typecheck-tsc-theme",
+          "typecheck-tsc-tui",
+          "typecheck-tsc-ui",
+          "typecheck-tsc-update",
+          "typecheck-tsc-util",
+          "build-ai",
+          "build-client",
+          "build-codemode",
+          "build-core",
+          "build-http-recorder",
+          "build-plugin",
+          "build-protocol",
+          "build-schema",
+          "build-sdk",
+          "build-server",
+          "build-simulation",
+          "build-theme",
+          "build-ui",
+          "build-util"
+        ],
+        "cache": false,
+        "description": "Full bounded validation including tsc typecheck and library builds"
+      }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/fastf1-faithful",
+    "task-cache-max-bytes": 3000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "python --version"
+        ],
+        "cache": true,
+        "description": "Pinned Python toolchain fingerprint (pip/package versions pinned in pyproject/requirements)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "conftest.py",
+          "pytest.ini",
+          "pyproject.toml",
+          "requirements/**"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Root pytest/build configuration fingerprint"
+      },
+      "src-fp": {
+        "command": "true",
+        "inputs": [
+          "fastf1/*.py",
+          "fastf1/__init__.py",
+          "fastf1/__main__.py",
+          "fastf1/_api.py",
+          "fastf1/api.py",
+          "fastf1/core.py",
+          "fastf1/ergast/**",
+          "fastf1/events.py",
+          "fastf1/exceptions.py",
+          "fastf1/internals/**",
+          "fastf1/legacy.py",
+          "fastf1/livetiming/**",
+          "fastf1/logger.py",
+          "fastf1/mvapi/**",
+          "fastf1/plotting/**",
+          "fastf1/req.py",
+          "fastf1/testing/__init__.py",
+          "fastf1/testing/reference_values.py",
+          "fastf1/utils.py"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "FastF1 package source fingerprint"
+      },
+      "tests-fp": {
+        "command": "true",
+        "inputs": [
+          "fastf1/tests/**/*.py",
+          "fastf1/tests/*.py",
+          "fastf1/tests/mpl-baseline/test_doc_example_fast_lec.png",
+          "fastf1/tests/mpl-baseline/test_readme_example.png",
+          "fastf1/tests/mpl-baseline/test_speed_trace.png",
+          "fastf1/tests/test__utils.py",
+          "fastf1/tests/test_api.py",
+          "fastf1/tests/test_api_fetch_page.py",
+          "fastf1/tests/test_cache.py",
+          "fastf1/tests/test_core.py",
+          "fastf1/tests/test_docs_versioning.py",
+          "fastf1/tests/test_ergast.py",
+          "fastf1/tests/test_events.py",
+          "fastf1/tests/test_example_plots.py",
+          "fastf1/tests/test_exceptions.py",
+          "fastf1/tests/test_f1account.py",
+          "fastf1/tests/test_fuzzy.py",
+          "fastf1/tests/test_input_data_handling.py",
+          "fastf1/tests/test_internals.py",
+          "fastf1/tests/test_laps.py",
+          "fastf1/tests/test_legacy.py",
+          "fastf1/tests/test_livetiming.py",
+          "fastf1/tests/test_mvapi.py",
+          "fastf1/tests/test_plotting.py",
+          "fastf1/tests/test_project_structure.py",
+          "fastf1/tests/test_telemetry.py",
+          "fastf1/tests/test_utils.py"
+        ],
+        "dependsOn": [
+          "src-fp"
+        ],
+        "cache": true,
+        "description": "FastF1 test-source fingerprint"
+      },
+      "aux-fp": {
+        "command": "true",
+        "inputs": [
+          "docs/Makefile",
+          "docs/_plots/colormap_overview.py",
+          "docs/conf.py",
+          "docs/extensions/frozen_doc_cache.py",
+          "docs/extensions/nitpick_ignore_files.py",
+          "examples/general/plot_annotate_corners.py",
+          "examples/general/plot_driver_styling.py",
+          "examples/lap_times/plot_driver_laptimes.py",
+          "examples/lap_times/plot_laptimes_distribution.py",
+          "examples/results_strategy/plot_position_changes.py",
+          "examples/results_strategy/plot_qualifying_results.py",
+          "examples/results_strategy/plot_strategy.py",
+          "examples/results_strategy/plot_team_pace_ranking.py",
+          "examples/standings/plot_results_tracker.py",
+          "examples/standings/plot_season_summary.py",
+          "examples/standings/plot_who_can_still_win_wdc.py",
+          "examples/telemetry/plot_annotate_speed_trace.py",
+          "examples/telemetry/plot_gear_shifts_on_track.py",
+          "examples/telemetry/plot_ghost_lap_animation.py",
+          "examples/telemetry/plot_speed_on_track.py",
+          "examples/telemetry/plot_speed_trace_comparison.py",
+          "examples/telemetry/plot_speed_traces.py"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Docs/examples Python source fingerprint for lint"
+      },
+      "metadata-fp": {
+        "command": "true",
+        "inputs": [
+          "README.md",
+          "LICENSE",
+          "pyproject.toml"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Wheel metadata fingerprint"
+      },
+      "build-wheel": {
+        "command": "python -m build --wheel --no-isolation && rm -f fastf1/_version.py",
+        "dependsOn": [
+          "src-fp",
+          "metadata-fp"
+        ],
+        "inputs": [],
+        "outputs": [
+          "dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build FastF1 wheel from source (fingerprint-driven)"
+      },
+      "test": {
+        "command": "python -m pytest -p no:cacheprovider -q fastf1/tests/test_utils.py fastf1/tests/test_fuzzy.py fastf1/tests/test_exceptions.py fastf1/tests/test_telemetry.py::test_constructor fastf1/tests/test_telemetry.py::test_base_class_view fastf1/tests/test_telemetry.py::test_metadata_propagation_slicing fastf1/tests/test_telemetry.py::test_slice_by_time fastf1/tests/test_telemetry.py::test_resampling_up fastf1/tests/test_telemetry.py::test_slice_by_lap fastf1/tests/test_telemetry.py::test_merging_with_metadata_propagation fastf1/tests/test_laps.py::test_constructor fastf1/tests/test_laps.py::test_merging_with_metadata_propagation fastf1/tests/test_laps.py::test_calculated_race_results fastf1/tests/test_core.py::test_lap_data_loading_position_calculation",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLBACKEND": "Agg"
+        },
+        "envInputs": [
+          "CI",
+          "TZ"
+        ],
+        "description": "Bounded offline FastF1 test suite (fingerprint-driven)"
+      },
+      "test-dev": {
+        "command": "python -m pytest -p no:cacheprovider -q fastf1/tests/test_utils.py",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLBACKEND": "Agg"
+        },
+        "envInputs": [
+          "CI",
+          "TZ"
+        ],
+        "description": "Focused FastF1 dev-loop test (test_utils)"
+      },
+      "test-dev-probe": {
+        "command": "python -m pytest -p no:cacheprovider -q fastf1/tests/test_utils.py fastf1/tests/test_round2_probe.py",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "MPLBACKEND": "Agg"
+        },
+        "envInputs": [
+          "CI",
+          "TZ"
+        ],
+        "description": "Focused FastF1 dev-loop probe test"
+      },
+      "lint": {
+        "command": "ruff check . && python -m isort . --check-only --skip fastf1/_version.py",
+        "dependsOn": [
+          "src-fp",
+          "tests-fp",
+          "aux-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run Ruff and isort quality checks (fingerprint-driven)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build-wheel",
+          "lint",
+          "test"
+        ],
+        "cache": false,
+        "description": "Bounded FastF1 validation profile"
+      }
+    }
+  }
+}

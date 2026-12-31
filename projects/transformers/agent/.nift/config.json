@@ -1,0 +1,409 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/transformers-agent",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "python --version"
+        ],
+        "cache": true,
+        "description": "Pinned Python toolchain fingerprint (installed packages fixed in campaign environment)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "setup.py",
+          "pyproject.toml",
+          "conftest.py",
+          "tests/__init__.py"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Root build/pytest configuration fingerprint"
+      },
+      "src-fp": {
+        "command": "true",
+        "inputs": [
+          "src/transformers/**"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Transformers src fingerprint"
+      },
+      "tests-fp": {
+        "command": "true",
+        "inputs": [
+          "tests/utils/**/*.py",
+          "tests/utils/*.py",
+          "tests/utils/__init__.py",
+          "tests/utils/import_structures/**",
+          "tests/utils/test_activations.py",
+          "tests/utils/test_add_new_model_like.py",
+          "tests/utils/test_attention_visualizer.py",
+          "tests/utils/test_audio_utils.py",
+          "tests/utils/test_auto_docstring.py",
+          "tests/utils/test_backbone_utils.py",
+          "tests/utils/test_cache_utils.py",
+          "tests/utils/test_chat_parsing.py",
+          "tests/utils/test_chat_template_utils.py",
+          "tests/utils/test_configuration_utils.py",
+          "tests/utils/test_convert_slow_tokenizer.py",
+          "tests/utils/test_core_model_loading.py",
+          "tests/utils/test_deprecation.py",
+          "tests/utils/test_distributed_sharding_utils.py",
+          "tests/utils/test_doc_samples.py",
+          "tests/utils/test_dynamic_module_utils.py",
+          "tests/utils/test_expectations.py",
+          "tests/utils/test_feature_extraction_utils.py",
+          "tests/utils/test_file_utils.py",
+          "tests/utils/test_fusion_mapping.py",
+          "tests/utils/test_generic.py",
+          "tests/utils/test_get_previous_daily_ci.py",
+          "tests/utils/test_hf_argparser.py",
+          "tests/utils/test_hub_utils.py",
+          "tests/utils/test_image_processing_utils.py",
+          "tests/utils/test_image_utils.py",
+          "tests/utils/test_import_structure.py",
+          "tests/utils/test_import_utils.py",
+          "tests/utils/test_logging.py",
+          "tests/utils/test_masking_utils.py",
+          "tests/utils/test_model_debugging_utils.py",
+          "tests/utils/test_model_output.py",
+          "tests/utils/test_model_tester_defaults.py",
+          "tests/utils/test_modeling_rope_utils.py",
+          "tests/utils/test_modeling_utils.py",
+          "tests/utils/test_network_logging.py",
+          "tests/utils/test_offline.py",
+          "tests/utils/test_processing_utils.py",
+          "tests/utils/test_skip_decorators.py",
+          "tests/utils/test_testing_utils.py",
+          "tests/utils/test_tokenization_utils.py",
+          "tests/utils/test_unittest_compat.py",
+          "tests/utils/test_versions_utils.py",
+          "tests/utils/test_video_utils.py",
+          "tests/utils/tiny_model_summary.json"
+        ],
+        "dependsOn": [
+          "src-fp"
+        ],
+        "cache": true,
+        "description": "Selected unit-test source fingerprint"
+      },
+      "all-tests-fp": {
+        "command": "true",
+        "inputs": [
+          "tests/**"
+        ],
+        "dependsOn": [
+          "src-fp"
+        ],
+        "cache": true,
+        "description": "All tests tree fingerprint for selector and quality checks"
+      },
+      "utils-fp": {
+        "command": "true",
+        "inputs": [
+          "utils/add_dates.py",
+          "utils/add_pipeline_model_mapping_to_test.py",
+          "utils/add_pr_ci_dashboard_badge.py",
+          "utils/aggregate_failure_reports.py",
+          "utils/analyze_ci_report.py",
+          "utils/analyze_gh_wf_runs.py",
+          "utils/check_auto.py",
+          "utils/check_bad_commit.py",
+          "utils/check_config_attributes.py",
+          "utils/check_config_defaults.py",
+          "utils/check_config_docstrings.py",
+          "utils/check_copies.py",
+          "utils/check_doc_toc.py",
+          "utils/check_docstrings.py",
+          "utils/check_doctest_list.py",
+          "utils/check_dummies.py",
+          "utils/check_import_complexity.py",
+          "utils/check_inits.py",
+          "utils/check_mic.py",
+          "utils/check_model_tester.py",
+          "utils/check_modeling_rules_doc.py",
+          "utils/check_modeling_structure.py",
+          "utils/check_modular_conversion.py",
+          "utils/check_noisy_comments.py",
+          "utils/check_pipeline_typing.py",
+          "utils/check_repo.py",
+          "utils/check_reviewers.py",
+          "utils/check_self_hosted_runner.py",
+          "utils/check_types.py",
+          "utils/checkers-requirements.txt",
+          "utils/checkers.py",
+          "utils/ci_report_notify.py",
+          "utils/collate_ci_source_deps.py",
+          "utils/collated_reports.py",
+          "utils/compare_test_runs.py",
+          "utils/create_dependency_mapping.py",
+          "utils/create_dummy_models.py",
+          "utils/custom_init_isort.py",
+          "utils/deprecate_models.py",
+          "utils/extract_metadata.py",
+          "utils/extract_pr_number_from_circleci.py",
+          "utils/extract_warnings.py",
+          "utils/fetch_hub_objects_for_ci.py",
+          "utils/format_ci_report.py",
+          "utils/format_extras_slack_message.py",
+          "utils/get_ci_error_statistics.py",
+          "utils/get_github_job_time.py",
+          "utils/get_modified_files.py",
+          "utils/get_pr_run_slow_jobs.py",
+          "utils/get_previous_daily_ci.py",
+          "utils/get_test_info.py",
+          "utils/get_test_reports.py",
+          "utils/github_utils.py",
+          "utils/important_files.py",
+          "utils/models_to_deprecate.py",
+          "utils/modular_integrations.py",
+          "utils/modular_model_converter.py",
+          "utils/modular_model_detector.py",
+          "utils/not_doctested.txt",
+          "utils/notification_service.py",
+          "utils/notification_service_doc_tests.py",
+          "utils/patch_helper.py",
+          "utils/post_mic_gate_comment.py",
+          "utils/post_mlinter_review.py",
+          "utils/pr_slow_ci_models.py",
+          "utils/print_env.py",
+          "utils/process_bad_commit_report.py",
+          "utils/process_circleci_workflow_test_reports.py",
+          "utils/process_test_artifacts.py",
+          "utils/release.py",
+          "utils/rules.toml",
+          "utils/scan_skipped_tests.py",
+          "utils/set_cuda_devices_for_ci.py",
+          "utils/slow_documentation_tests.txt",
+          "utils/sort_auto_mappings.py",
+          "utils/split_doctest_jobs.py",
+          "utils/split_model_tests.py",
+          "utils/test_module/**",
+          "utils/tests_fetcher.py",
+          "utils/update_metadata.py",
+          "utils/update_tiny_models.py"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Repository utils/script fingerprint"
+      },
+      "aux-fp": {
+        "command": "true",
+        "inputs": [
+          ".circleci/create_circleci_config.py",
+          "examples/generate/**",
+          "examples/modular-transformers/**",
+          "examples/quantization/**",
+          "examples/scheduler/**",
+          "scripts/check_tokenizers.py",
+          "scripts/distributed/**",
+          "scripts/stale.py"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Examples and root scripts fingerprint"
+      },
+      "metadata-fp": {
+        "command": "true",
+        "inputs": [
+          "README.md",
+          "LICENSE"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Wheel metadata fingerprint"
+      },
+      "build-wheel": {
+        "command": "python setup.py bdist_wheel",
+        "dependsOn": [
+          "src-fp",
+          "metadata-fp",
+          "utils-fp"
+        ],
+        "inputs": [],
+        "outputs": [
+          "dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "description": "Build Transformers Python wheel (fingerprint-driven)"
+      },
+      "test-dev": {
+        "command": "python -m pytest -p no:cacheprovider -q tests/utils/test_generic.py",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "env": {
+          "PYTHONPATH": "src",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "HF_HOME": "/var/tmp/nift-transformers-hf",
+          "TRANSFORMERS_CACHE": "/var/tmp/nift-transformers-hf"
+        },
+        "envInputs": [
+          "CI",
+          "TZ"
+        ],
+        "description": "Focused Transformers dev-loop test (test_generic)"
+      },
+      "test-dev-probe": {
+        "command": "python -m pytest -p no:cacheprovider -q tests/utils/test_generic.py tests/utils/test_round2_probe.py",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "env": {
+          "PYTHONPATH": "src",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "HF_HOME": "/var/tmp/nift-transformers-hf",
+          "TRANSFORMERS_CACHE": "/var/tmp/nift-transformers-hf"
+        },
+        "envInputs": [
+          "CI",
+          "TZ"
+        ],
+        "description": "Focused Transformers dev-loop probe test"
+      },
+      "quality-ruff-lint": {
+        "command": "ruff check examples tests src utils scripts .circleci/create_circleci_config.py setup.py conftest.py",
+        "dependsOn": [
+          "src-fp",
+          "all-tests-fp",
+          "utils-fp",
+          "aux-fp",
+          "workspace-config"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Ruff lint (fingerprint-driven)"
+      },
+      "quality-ruff-format": {
+        "command": "ruff format examples tests src utils scripts .circleci/create_circleci_config.py setup.py conftest.py --check",
+        "dependsOn": [
+          "src-fp",
+          "all-tests-fp",
+          "utils-fp",
+          "aux-fp",
+          "workspace-config"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Ruff format check (fingerprint-driven)"
+      },
+      "quality-init-isort": {
+        "command": "python utils/custom_init_isort.py --check_only",
+        "dependsOn": [
+          "src-fp",
+          "utils-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "description": "Import-order check (fingerprint-driven)"
+      },
+      "quality": {
+        "command": "true",
+        "dependsOn": [
+          "quality-ruff-lint",
+          "quality-ruff-format",
+          "quality-init-isort"
+        ],
+        "cache": false,
+        "description": "Parallel quality checks"
+      },
+      "select-tests": {
+        "command": "python utils/tests_fetcher.py --fetch_all",
+        "dependsOn": [
+          "src-fp",
+          "all-tests-fp",
+          "utils-fp",
+          "quality-ruff-lint"
+        ],
+        "inputs": [],
+        "outputs": [
+          "test_preparation/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "env": {
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1"
+        },
+        "description": "Run upstream import-graph test selector (bounded fetch_all profile; waits for fast lint gate)"
+      },
+      "test": {
+        "command": "python -m pytest -p no:cacheprovider -q tests/utils/test_generic.py tests/utils/test_logging.py tests/utils/test_deprecation.py tests/utils/test_chat_template_utils.py tests/utils/test_modeling_rope_utils.py tests/utils/test_processing_utils.py",
+        "dependsOn": [
+          "select-tests",
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "env": {
+          "PYTHONPATH": "src",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "HF_HOME": "/var/tmp/nift-transformers-hf",
+          "TRANSFORMERS_CACHE": "/var/tmp/nift-transformers-hf"
+        },
+        "envInputs": [
+          "CI",
+          "TZ"
+        ],
+        "description": "Bounded offline CPU test profile (6 upstream test modules; fingerprint-driven)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build-wheel",
+          "select-tests",
+          "test",
+          "quality"
+        ],
+        "cache": false,
+        "description": "Bounded Transformers CPU development profile"
+      }
+    }
+  }
+}

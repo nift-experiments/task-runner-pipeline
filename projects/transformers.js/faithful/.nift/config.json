@@ -1,0 +1,280 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/transformersjs-faithful",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm version is pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "tsconfig.json",
+          "scripts/**"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "src-fp": {
+        "command": "true",
+        "inputs": [
+          "packages/transformers/jest.config.mjs",
+          "packages/transformers/package.json",
+          "packages/transformers/scripts/**",
+          "packages/transformers/src/**",
+          "packages/transformers/tsconfig.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Transformers.js source/config fingerprint"
+      },
+      "tests-fp": {
+        "command": "true",
+        "inputs": [
+          "packages/transformers/jest.config.mjs",
+          "packages/transformers/tests/**"
+        ],
+        "dependsOn": [
+          "src-fp"
+        ],
+        "cache": true,
+        "description": "Transformers.js test-source fingerprint"
+      },
+      "build": {
+        "command": "pnpm run build",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/transformers/docs/build/.gitignore",
+          "packages/transformers/docs/scripts/build_readme.js",
+          "packages/transformers/docs/scripts/generate-all.js",
+          "packages/transformers/docs/scripts/lib/api-links.mjs",
+          "packages/transformers/docs/scripts/lib/exports.mjs",
+          "packages/transformers/docs/scripts/lib/fs.mjs",
+          "packages/transformers/docs/scripts/lib/generate-api.mjs",
+          "packages/transformers/docs/scripts/lib/ir.mjs",
+          "packages/transformers/docs/scripts/lib/js-ast.mjs",
+          "packages/transformers/docs/scripts/lib/load.mjs",
+          "packages/transformers/docs/scripts/lib/parse.mjs",
+          "packages/transformers/docs/scripts/lib/paths.mjs",
+          "packages/transformers/docs/scripts/lib/render-api.mjs",
+          "packages/transformers/docs/scripts/lib/render-skill.mjs",
+          "packages/transformers/docs/scripts/lib/scan.mjs",
+          "packages/transformers/docs/scripts/lib/structure.mjs",
+          "packages/transformers/docs/scripts/lib/tasks.mjs",
+          "packages/transformers/docs/scripts/lib/text.mjs",
+          "packages/transformers/docs/scripts/lib/type-refs.mjs",
+          "packages/transformers/docs/scripts/lib/validate.mjs",
+          "packages/transformers/docs/scripts/validate.js",
+          "packages/transformers/docs/snippets/0_introduction.snippet",
+          "packages/transformers/docs/snippets/1_quick-tour.snippet",
+          "packages/transformers/docs/snippets/2_installation.snippet",
+          "packages/transformers/docs/snippets/3_custom-usage.snippet",
+          "packages/transformers/docs/snippets/4_supported-tasks.snippet",
+          "packages/transformers/docs/snippets/5_supported-models.snippet",
+          "packages/transformers/docs/source/_toctree.yml",
+          "packages/transformers/docs/source/api/.gitignore",
+          "packages/transformers/docs/source/custom_usage.md",
+          "packages/transformers/docs/source/guides/dtypes.md",
+          "packages/transformers/docs/source/guides/node-audio-processing.md",
+          "packages/transformers/docs/source/guides/private.md",
+          "packages/transformers/docs/source/guides/webgpu.md",
+          "packages/transformers/docs/source/index.md",
+          "packages/transformers/docs/source/installation.md",
+          "packages/transformers/docs/source/integrations/vercel-ai-sdk.md",
+          "packages/transformers/docs/source/pipelines.md",
+          "packages/transformers/docs/source/tutorials/browser-extension.md",
+          "packages/transformers/docs/source/tutorials/electron.md",
+          "packages/transformers/docs/source/tutorials/next-ai-sdk.md",
+          "packages/transformers/docs/source/tutorials/next.md",
+          "packages/transformers/docs/source/tutorials/node.md",
+          "packages/transformers/docs/source/tutorials/react.md",
+          "packages/transformers/docs/source/tutorials/vanilla-js.md",
+          "packages/transformers/jest.config.mjs",
+          "packages/transformers/package.json",
+          "packages/transformers/scripts/**",
+          "packages/transformers/src/**",
+          "packages/transformers/tests/**",
+          "packages/transformers/tsconfig.json"
+        ],
+        "outputs": [
+          "packages/transformers/dist/**",
+          "packages/transformers/types/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Upstream transformers.js build and declaration generation"
+      },
+      "docs-generate": {
+        "command": "node ./docs/scripts/generate-all.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "workspace-config",
+          "src-fp"
+        ],
+        "inputs": [
+          "packages/transformers/docs/build/**",
+          "packages/transformers/docs/scripts/**",
+          "packages/transformers/docs/snippets/**",
+          "packages/transformers/docs/source/_toctree.yml",
+          "packages/transformers/docs/source/custom_usage.md",
+          "packages/transformers/docs/source/guides/**",
+          "packages/transformers/docs/source/index.md",
+          "packages/transformers/docs/source/installation.md",
+          "packages/transformers/docs/source/integrations/**",
+          "packages/transformers/docs/source/pipelines.md",
+          "packages/transformers/docs/source/tutorials/**",
+          "packages/transformers/package.json"
+        ],
+        "outputs": [
+          "packages/transformers/docs/source/api/**",
+          "README.md",
+          ".ai/skills/transformers-js/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Generate API docs, skill references and README"
+      },
+      "docs-validate": {
+        "command": "node ./docs/scripts/validate.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "docs-generate",
+          "src-fp"
+        ],
+        "inputs": [
+          "packages/transformers/docs/source/**",
+          "packages/transformers/docs/scripts/**",
+          "packages/transformers/package.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Validate generated docs, links and anchors"
+      },
+      "unit": {
+        "command": "node --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand tests/exports.test.js tests/utils/tensor.test.js tests/utils/maths.test.js tests/utils/random.test.js tests/utils/lru_cache.test.js tests/utils/cache_mutation.test.js tests/utils/model_registry.test.js tests/utils/tensor_ops.test.js tests/utils/chat_parsing.test.js tests/utils/chat_parsing_regex.test.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "inputs": [
+          "packages/transformers/docs/build/.gitignore",
+          "packages/transformers/docs/scripts/build_readme.js",
+          "packages/transformers/docs/scripts/generate-all.js",
+          "packages/transformers/docs/scripts/lib/api-links.mjs",
+          "packages/transformers/docs/scripts/lib/exports.mjs",
+          "packages/transformers/docs/scripts/lib/fs.mjs",
+          "packages/transformers/docs/scripts/lib/generate-api.mjs",
+          "packages/transformers/docs/scripts/lib/ir.mjs",
+          "packages/transformers/docs/scripts/lib/js-ast.mjs",
+          "packages/transformers/docs/scripts/lib/load.mjs",
+          "packages/transformers/docs/scripts/lib/parse.mjs",
+          "packages/transformers/docs/scripts/lib/paths.mjs",
+          "packages/transformers/docs/scripts/lib/render-api.mjs",
+          "packages/transformers/docs/scripts/lib/render-skill.mjs",
+          "packages/transformers/docs/scripts/lib/scan.mjs",
+          "packages/transformers/docs/scripts/lib/structure.mjs",
+          "packages/transformers/docs/scripts/lib/tasks.mjs",
+          "packages/transformers/docs/scripts/lib/text.mjs",
+          "packages/transformers/docs/scripts/lib/type-refs.mjs",
+          "packages/transformers/docs/scripts/lib/validate.mjs",
+          "packages/transformers/docs/scripts/validate.js",
+          "packages/transformers/docs/snippets/0_introduction.snippet",
+          "packages/transformers/docs/snippets/1_quick-tour.snippet",
+          "packages/transformers/docs/snippets/2_installation.snippet",
+          "packages/transformers/docs/snippets/3_custom-usage.snippet",
+          "packages/transformers/docs/snippets/4_supported-tasks.snippet",
+          "packages/transformers/docs/snippets/5_supported-models.snippet",
+          "packages/transformers/docs/source/_toctree.yml",
+          "packages/transformers/docs/source/api/.gitignore",
+          "packages/transformers/docs/source/custom_usage.md",
+          "packages/transformers/docs/source/guides/dtypes.md",
+          "packages/transformers/docs/source/guides/node-audio-processing.md",
+          "packages/transformers/docs/source/guides/private.md",
+          "packages/transformers/docs/source/guides/webgpu.md",
+          "packages/transformers/docs/source/index.md",
+          "packages/transformers/docs/source/installation.md",
+          "packages/transformers/docs/source/integrations/vercel-ai-sdk.md",
+          "packages/transformers/docs/source/pipelines.md",
+          "packages/transformers/docs/source/tutorials/browser-extension.md",
+          "packages/transformers/docs/source/tutorials/electron.md",
+          "packages/transformers/docs/source/tutorials/next-ai-sdk.md",
+          "packages/transformers/docs/source/tutorials/next.md",
+          "packages/transformers/docs/source/tutorials/node.md",
+          "packages/transformers/docs/source/tutorials/react.md",
+          "packages/transformers/docs/source/tutorials/vanilla-js.md",
+          "packages/transformers/jest.config.mjs",
+          "packages/transformers/package.json",
+          "packages/transformers/scripts/**",
+          "packages/transformers/src/**",
+          "packages/transformers/tests/**",
+          "packages/transformers/tsconfig.json"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Bounded offline Jest unit test profile (555 tests)"
+      },
+      "unit-dev": {
+        "command": "node --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand tests/utils/tensor.test.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Focused Jest dev-loop test (tensor)"
+      },
+      "unit-dev-probe": {
+        "command": "node --experimental-vm-modules --expose-gc node_modules/jest/bin/jest.js --runInBand tests/utils/round2-probe.test.js",
+        "cwd": "packages/transformers",
+        "dependsOn": [
+          "tests-fp"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Focused Jest dev-loop probe test"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build",
+          "unit",
+          "docs-generate",
+          "docs-validate"
+        ],
+        "cache": false,
+        "description": "Bounded Transformers.js validation profile"
+      }
+    }
+  }
+}

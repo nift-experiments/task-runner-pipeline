@@ -1,0 +1,406 @@
+{
+  "config": {
+    "task-workers": 3,
+    "task-cache-dir": "../../../state/cache/openai-agents-js-agent",
+    "task-cache-max-bytes": 5000000000,
+    "tasks": {
+      "toolchain": {
+        "command": "true",
+        "toolchain": [
+          "node --version"
+        ],
+        "cache": true,
+        "description": "Pinned Node toolchain fingerprint (pnpm pinned in package.json/lockfile)"
+      },
+      "workspace-config": {
+        "command": "true",
+        "inputs": [
+          "package.json",
+          "pnpm-workspace.yaml",
+          "pnpm-lock.yaml",
+          "tsconfig.json",
+          "vitest.config.mts",
+          "eslint.config.mjs",
+          "helpers/**",
+          "scripts/**",
+          "patches/**",
+          "verdaccio-config.yml"
+        ],
+        "dependsOn": [
+          "toolchain"
+        ],
+        "cache": true,
+        "description": "Workspace root lockfile/config/toolchain fingerprint"
+      },
+      "src-fp-agents": {
+        "command": "true",
+        "inputs": [
+          "packages/agents/package.json",
+          "packages/agents/src/**",
+          "packages/agents/tsconfig.dist-check.json",
+          "packages/agents/tsconfig.json",
+          "packages/agents/tsconfig.test.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-agents-core",
+          "src-fp-agents-openai",
+          "src-fp-agents-realtime"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @openai/agents"
+      },
+      "test-fp-agents": {
+        "command": "true",
+        "inputs": [
+          "packages/agents/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-agents"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @openai/agents"
+      },
+      "src-fp-agents-core": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-core/package.json",
+          "packages/agents-core/src/**",
+          "packages/agents-core/tsconfig.dist-check.json",
+          "packages/agents-core/tsconfig.json",
+          "packages/agents-core/tsconfig.test.json"
+        ],
+        "dependsOn": [
+          "workspace-config"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @openai/agents-core"
+      },
+      "test-fp-agents-core": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-core/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-agents-core"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @openai/agents-core"
+      },
+      "src-fp-agents-extensions": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-extensions/package.json",
+          "packages/agents-extensions/src/**",
+          "packages/agents-extensions/tsconfig.dist-check.json",
+          "packages/agents-extensions/tsconfig.json",
+          "packages/agents-extensions/tsconfig.test.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-agents",
+          "src-fp-agents-core"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @openai/agents-extensions"
+      },
+      "test-fp-agents-extensions": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-extensions/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-agents-extensions"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @openai/agents-extensions"
+      },
+      "src-fp-agents-openai": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-openai/package.json",
+          "packages/agents-openai/src/**",
+          "packages/agents-openai/tsconfig.dist-check.json",
+          "packages/agents-openai/tsconfig.json",
+          "packages/agents-openai/tsconfig.test.json"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-agents-core"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @openai/agents-openai"
+      },
+      "test-fp-agents-openai": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-openai/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-agents-openai"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @openai/agents-openai"
+      },
+      "src-fp-agents-realtime": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-realtime/package.json",
+          "packages/agents-realtime/src/**",
+          "packages/agents-realtime/tsconfig.dist-check.json",
+          "packages/agents-realtime/tsconfig.json",
+          "packages/agents-realtime/tsconfig.test.json",
+          "packages/agents-realtime/vite.config.js"
+        ],
+        "dependsOn": [
+          "workspace-config",
+          "src-fp-agents-core"
+        ],
+        "cache": true,
+        "description": "Source/config fingerprint for @openai/agents-realtime"
+      },
+      "test-fp-agents-realtime": {
+        "command": "true",
+        "inputs": [
+          "packages/agents-realtime/test/**"
+        ],
+        "dependsOn": [
+          "src-fp-agents-realtime"
+        ],
+        "cache": true,
+        "description": "Test-source fingerprint for @openai/agents-realtime"
+      },
+      "build": {
+        "command": "pnpm run build:ci",
+        "dependsOn": [
+          "src-fp-agents",
+          "src-fp-agents-core",
+          "src-fp-agents-extensions",
+          "src-fp-agents-openai",
+          "src-fp-agents-realtime"
+        ],
+        "inputs": [],
+        "outputs": [
+          "packages/agents/dist/**",
+          "packages/agents-core/dist/**",
+          "packages/agents-extensions/dist/**",
+          "packages/agents-openai/dist/**",
+          "packages/agents-realtime/dist/**"
+        ],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Build and bundle @openai packages (source fingerprint-driven)"
+      },
+      "test-agents": {
+        "command": "pnpm vitest run --project @openai/agents --maxWorkers=1",
+        "dependsOn": [
+          "build",
+          "test-fp-agents"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Run Vitest suite for @openai/agents (fingerprint-driven)"
+      },
+      "test-agents-core": {
+        "command": "pnpm vitest run --project @openai/agents-core --maxWorkers=1",
+        "dependsOn": [
+          "build",
+          "test-fp-agents-core"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Run Vitest suite for @openai/agents-core (fingerprint-driven)"
+      },
+      "test-agents-extensions": {
+        "command": "pnpm vitest run --project @openai/agents-extensions --maxWorkers=1",
+        "dependsOn": [
+          "build",
+          "test-fp-agents-extensions"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Run Vitest suite for @openai/agents-extensions (fingerprint-driven)"
+      },
+      "test-agents-openai": {
+        "command": "pnpm vitest run --project @openai/agents-openai --maxWorkers=1",
+        "dependsOn": [
+          "build",
+          "test-fp-agents-openai"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Run Vitest suite for @openai/agents-openai (fingerprint-driven)"
+      },
+      "test-agents-realtime": {
+        "command": "pnpm vitest run --project @openai/agents-realtime --maxWorkers=1",
+        "dependsOn": [
+          "build",
+          "test-fp-agents-realtime"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Run Vitest suite for @openai/agents-realtime (fingerprint-driven)"
+      },
+      "lint": {
+        "command": "pnpm run lint",
+        "dependsOn": [
+          "src-fp-agents",
+          "src-fp-agents-core",
+          "src-fp-agents-extensions",
+          "src-fp-agents-openai",
+          "src-fp-agents-realtime",
+          "test-fp-agents",
+          "test-fp-agents-core",
+          "test-fp-agents-extensions",
+          "test-fp-agents-openai",
+          "test-fp-agents-realtime"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Run ESLint (package fingerprints)"
+      },
+      "api-contract-source": {
+        "command": "pnpm run api-contract:source",
+        "dependsOn": [
+          "src-fp-agents",
+          "src-fp-agents-core",
+          "src-fp-agents-extensions",
+          "src-fp-agents-openai",
+          "src-fp-agents-realtime",
+          "test-fp-agents",
+          "test-fp-agents-core",
+          "test-fp-agents-extensions",
+          "test-fp-agents-openai",
+          "test-fp-agents-realtime"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Validate released API contract against source (fingerprint-driven)"
+      },
+      "api-contract-dist": {
+        "command": "pnpm run api-contract:dist",
+        "dependsOn": [
+          "build",
+          "api-contract-source"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Validate released API contract against build output"
+      },
+      "dist-check": {
+        "command": "pnpm -r -F \"@openai/*\" dist:check",
+        "dependsOn": [
+          "build"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI"
+        ],
+        "description": "Type-check generated declarations (fingerprint-driven)"
+      },
+      "test-dev": {
+        "command": "pnpm vitest run --project @openai/agents-extensions packages/agents-extensions/test/index.test.ts --maxWorkers=1",
+        "dependsOn": [
+          "test-fp-agents-extensions"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Focused dev-loop Vitest file (agents-extensions index, no full build barrier)"
+      },
+      "test-dev-probe": {
+        "command": "pnpm vitest run --project @openai/agents-extensions packages/agents-extensions/test/index.test.ts packages/agents-extensions/test/zzRound2Probe.test.ts --maxWorkers=1",
+        "dependsOn": [
+          "test-fp-agents-extensions"
+        ],
+        "inputs": [],
+        "cache": true,
+        "envInputs": [
+          "CI",
+          "NODE_OPTIONS",
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID"
+        ],
+        "description": "Focused dev-loop Vitest files (agents-extensions index + Round2 probe, no full build barrier)"
+      },
+      "verify": {
+        "command": "true",
+        "dependsOn": [
+          "build",
+          "test-agents",
+          "test-agents-core",
+          "test-agents-extensions",
+          "test-agents-openai",
+          "test-agents-realtime",
+          "lint",
+          "api-contract-source",
+          "api-contract-dist",
+          "dist-check"
+        ],
+        "cache": false,
+        "description": "Bounded OpenAI Agents SDK TypeScript validation profile"
+      }
+    }
+  }
+}
