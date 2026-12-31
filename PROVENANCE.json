@@ -111,7 +111,7 @@
       },
       "agent": {
         "path": "projects/astro/agent/.nift/config.json",
-        "sha256": "5b663359ec0dd6d21ca18f04816f3acf21c4284263f55518a1467cb8f80b3b31"
+        "sha256": "27632441f807ab9a13b72ce59f599b4efdf633682ed96c6dcd9271483a4b313a"
       }
     },
     "workers-sdk": {
