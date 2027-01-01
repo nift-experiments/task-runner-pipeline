@@ -45,6 +45,21 @@ The public GitHub release asset downloaded by `.github/workflows/ci.yml` is
 verified against its published `SHA256SUMS` (`61e41cd4...` archive) and its
 binary hash is recorded in each CI artifact; see `PROVENANCE.json`.
 
+**Retrospective resolution (2027-01-01):** Retrospective v4.25.0 release
+verification confirmed that both the certified archive binary (`505eecf1...`)
+and the public GitHub release binary (`2c50eeaf...`) derive from the same
+released source revision `a1e63417ec7346b7bb0caa17d5210bd1f6d9a147`. The
+checksum difference was traced to compiler architecture defaults in the GitHub
+release build environment (effective x86-64-v3 code generation); the public
+Linux archive requires x86-64-v3, while the certified executable retains
+baseline x86-64 compatibility. Subsequent correctness and performance testing
+found no material general performance regression in the public executable,
+subject to the statistical qualifications in the retrospective certification.
+Dedicated-host benchmark measurements remain attributed to `505eecf1...`;
+hosted CI results remain attributed to `2c50eeaf...`. Release-engineering
+improvements are being incorporated into v4.26 development. The original
+provenance note below is preserved as the historical observation.
+
 ## Hosted CI
 
 The workflow checks out the pinned upstream commit, installs its dependencies using the upstream lockfiles, installs the official Nift v4.25.0 Linux release, overlays the selected migration config, runs `nift run verify --json`, verifies Nift cache integrity and uploads the reports. It does not invoke any upstream publish/deploy/release workflow.
